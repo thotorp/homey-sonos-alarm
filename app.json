@@ -59,15 +59,15 @@
         "username": "torpthomas"
       },
       "githubSponsors": {
-        "username": "torp93"
+        "username": "thotorp"
       }
     }
   },
-  "homepage": "https://github.com/torp93/homey-sonos-alarm",
-  "support": "https://github.com/torp93/homey-sonos-alarm/issues",
-  "source": "https://github.com/torp93/homey-sonos-alarm",
+  "homepage": "https://github.com/thotorp/homey-sonos-alarm",
+  "support": "https://github.com/thotorp/homey-sonos-alarm/issues",
+  "source": "https://github.com/thotorp/homey-sonos-alarm",
   "bugs": {
-    "url": "https://github.com/torp93/homey-sonos-alarm/issues"
+    "url": "https://github.com/thotorp/homey-sonos-alarm/issues"
   },
   "images": {
     "small": "/assets/images/small.png",
