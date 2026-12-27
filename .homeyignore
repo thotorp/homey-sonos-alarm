@@ -1,0 +1,4 @@
+# GitHub only, no use inside the installed app
+README.md
+docs/
+test/
