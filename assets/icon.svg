@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Appikonet: Sonos-ordmerket.
+  The app icon: the Sonos wordmark.
 
-  Rendres som en maske — Homey bruker bare alfakanalen og fargelegger formen
-  med brandColor. Derfor ingen fyllfarge og ingen bakgrunn her; en bakgrunnsflate
-  ville fylt hele ruten og slukt bokstavene.
+  Rendered as a mask: Homey uses only the alpha channel and colours the shape
+  with brandColor. Hence no fill colour and no background here; a background area
+  would have filled the whole tile and swallowed the letters.
 
-  viewBox er utvidet til et kvadrat rundt originalen (52.13 bred, 11.7 høy) slik
-  at merket står sentrert. Padden er (52.13 - 11.7) / 2 = 20.215 i hver ende.
-  Et ordmerke som er fire og en halv gang bredere enn det er høyt kan ikke fylle
-  et kvadratisk lerret uten å strekkes, så det blir stående lavt — det er formens
-  natur, ikke en feil.
+  The viewBox is extended to a square around the original (52.13 wide, 11.7 high)
+  so that the mark sits centred. The padding is (52.13 - 11.7) / 2 = 20.215 at
+  each end. A wordmark that is four and a half times wider than it is high cannot
+  fill a square canvas without being stretched, so it ends up low in height: that
+  is the nature of the shape, not a fault.
 
-  Merk: flow-kort UTEN et enhetsargument arver dette ikonet, og `icon` på et
-  enkelt kort validerer men ignoreres. Endres denne, endres de kortene også.
+  Note: Flow cards WITHOUT a device argument inherit this icon, and `icon` on an
+  individual card validates but is ignored. Change this one and those cards
+  change too.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"
      viewBox="-6.015 -22.165 52.13 52.13">

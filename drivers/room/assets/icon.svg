@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Rom-enheten: samme vekkerklokke som alarm-enheten, med vilje identisk.
+  The room device: the same alarm clock as the alarm device, deliberately
+  identical.
 
-  Gjennomgangen mot App Store-kravene flagget identiske driverbilder, siden de
-  to enhetstypene da ikke lar seg skille i legg-til-lista. Valget er tatt likevel:
-  appflisen bærer Sonos-ordmerket og skiller seg tydelig, og begge enhetene
-  handler om alarmer. Navnet skiller dem.
+  The review against the App Store requirements flagged identical driver images,
+  since the two device types then cannot be told apart in the add list. The choice
+  was made anyway: the app tile carries the Sonos wordmark and stands out clearly,
+  and both devices are about alarms. The name tells them apart.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <g fill="#000000">
-    <!-- Bjeller -->
+    <!-- Bells -->
     <path d="M60 14a40 40 0 0 0-33 62l14-14a22 22 0 0 1 33-29l14-14A40 40 0 0 0 60 14z"/>
     <path d="M196 14a40 40 0 0 1 33 62l-14-14a22 22 0 0 0-33-29l-14-14a40 40 0 0 1 28-5z"/>
-    <!-- Urskive -->
+    <!-- Clock face -->
     <path d="M128 44a92 92 0 1 0 0 184 92 92 0 0 0 0-184zm0 26a66 66 0 1 1 0 132 66 66 0 0 1 0-132z"/>
-    <!-- Visere -->
+    <!-- Hands -->
     <path d="M119 92h18v46h34v18h-52z"/>
-    <!-- Føtter -->
+    <!-- Feet -->
     <path d="M56 222l16 10-18 26-22-14z"/>
     <path d="M200 222l-16 10 18 26 22-14z"/>
   </g>
