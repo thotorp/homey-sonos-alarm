@@ -9,55 +9,55 @@ const { daysToRecurrence, daysForPreset } = require('../../lib/recurrence');
 const { findSourceByTitle, describeSource } = require('../../lib/favorites');
 
 class RoomDevice extends Homey.Device {
-  // Capabilities som fjernes fra manifestet blir IKKE fjernet fra enheter som
-  // allerede har dem. Enheten beholder knappen, koden registrerer ingen lytter,
-  // og et trykk gir «Missing Capability Listener». Den må ryddes bort her.
+  // Capabilities removed from the manifest are NOT removed from devices that
+  // already have them. The device keeps the button, the code registers no listener,
+  // and a press gives "Missing Capability Listener". It has to be cleaned up here.
   static REMOVED_CAPABILITIES = ['button.create_alarm'];
 
   async _removeOldCapabilities() {
     for (const capability of RoomDevice.REMOVED_CAPABILITIES) {
       if (!this.hasCapability(capability)) continue;
-      this.log(`Fjerner utgått capability ${capability}`);
+      this.log(`Removing obsolete capability ${capability}`);
       await this.removeCapability(capability).catch((error) =>
-        this.error(`Kunne ikke fjerne ${capability}`, error));
+        this.error(`Could not remove ${capability}`, error));
     }
   }
 
   async onInit() {
     this.roomUUID = String(this.getData().id);
 
-    // Før alt annet: en gjenglemt knapp skal ikke kunne trykkes mens resten
-    // av oppstarten pågår.
+    // Before anything else: a leftover button must not be pressable while the rest of
+    // the startup is running.
     await this._removeOldCapabilities();
 
-    // Av/på gjelder hele rommet. Bevisst ingen bryter per alarm: nummererte
-    // plasser flytter seg når en alarm slettes i Sonos, og en flow ville da
-    // pekt på feil alarm uten å si fra. Presisjonen ligger i alarm-enhetene.
+    // On/off applies to the whole room. Deliberately no switch per alarm: numbered
+    // slots shift when an alarm is deleted in Sonos, and a Flow would then point to
+    // the wrong alarm without saying so. The precision lives in the alarm devices.
     this.registerCapabilityListener('onoff', async (value) => {
       const count = await this.homey.app.setRoomEnabled(this.roomUUID, value === true);
-      // Uten alarmer er det ingenting å slå på, og brytaren ville sprettet
-      // tilbake ved neste polling uten å si hvorfor. En feil er ærligere.
+      // With no alarms there is nothing to turn on, and the switch would jump back on
+      // the next poll without saying why. An error is more honest.
       if (count === 0) throw new Error(this.homey.__('error.roomEmpty'));
-      this.log(`${count} alarm(er) i rommet satt til ${value ? 'på' : 'av'}`);
+      this.log(`${count} alarm(s) in the room set to ${value ? 'on' : 'off'}`);
     });
 
     this._onAlarms = (alarms) => {
-      this._apply(alarms).catch((error) => this.error('Oppdatering feilet', error));
+      this._apply(alarms).catch((error) => this.error('Update failed', error));
     };
     this.homey.app.alarms.on('alarms', this._onAlarms);
 
-    this.homey.app.refresh().catch((error) => this.error('Første henting feilet', error));
-    this._fillMissingSettings().catch((error) => this.error('Kunne ikke fylle standarder', error));
-    this._refreshSourceList().catch((error) => this.error('Kunne ikke liste lydkilder', error));
-    this.log(`Rom ${this.roomUUID} initialisert`);
+    this.homey.app.refresh().catch((error) => this.error('First fetch failed', error));
+    this._fillMissingSettings().catch((error) => this.error('Could not fill in defaults', error));
+    this._refreshSourceList().catch((error) => this.error('Could not list sound sources', error));
+    this.log(`Room ${this.roomUUID} initialised`);
   }
 
   async onSettings({ newSettings, changedKeys }) {
-    this.log('Innstillinger lagret, endret:', changedKeys.join(', '));
+    this.log('Settings saved, changed:', changedKeys.join(', '));
     if (newSettings.applyOnSave === false) return;
 
-    // Bare endringer i selve alarmen skal utløse noe. Uten dette ville en
-    // endring av en helt urelatert innstilling skrevet til Sonos.
+    // Only changes to the alarm itself should trigger anything. Without this, a
+    // change to a completely unrelated setting would have written to Sonos.
     const relevant = [
       'newTime', 'newSource', 'newVolume', 'applyOnSave', 'daysPreset',
       'newMonday', 'newTuesday', 'newWednesday', 'newThursday',
@@ -65,16 +65,16 @@ class RoomDevice extends Homey.Device {
     ];
     if (!changedKeys.some((key) => relevant.includes(key))) return;
 
-    // Kjøres ETTER at Homey er ferdig med lagringen: setSettings inne i
-    // onSettings kaster.
+    // Runs AFTER Homey has finished saving: setSettings inside onSettings throws.
     this.homey.setTimeout(() => {
       this._applySettings(newSettings)
-        .catch((error) => this.error('Kunne ikke bruke innstillingene', error));
+        .catch((error) => this.error('Could not apply the settings', error));
     }, 500);
   }
 
-  // Dagsvalgene i settings er sju separate felt, så hurtigvalget må skrives om
-  // til dem før alarmen lages. Ellers ville opprettelsen brukt de gamle dagene.
+  // The day choices in settings are seven separate fields, so the preset must be
+  // written into them before the alarm is made. Otherwise creation would use the
+  // old days.
   async _applyDaysPreset(preset) {
     const days = daysForPreset(preset);
     if (!days) return;
@@ -85,33 +85,33 @@ class RoomDevice extends Homey.Device {
     const flags = {};
     keys.forEach((key, day) => { flags[key] = days.includes(day); });
 
-    // Tilbake til «custom» med en gang: blir hurtigvalget stående, ville det
-    // overstyrt enkeltdager brukeren setter i neste lagring.
+    // Back to "custom" right away: if the preset stayed, it would override individual
+    // days the user sets in the next save.
     flags.daysPreset = 'custom';
 
-    this.log(`Hurtigvalg «${preset}» satte dagene ${days.join(', ')}`);
+    this.log(`Preset "${preset}" set the days ${days.join(', ')}`);
     await this.setSettings(flags);
   }
 
   async _applySettings(settings) {
-    // Sletting skjer ikke lenger herfra. Enhetsinnstillinger kan bare vise to
-    // linjer av en etikett, sa lista over alarmer ble kuttet — og et plassnummer
-    // pekte uansett pa feil alarm sa snart en annen ble slettet og resten rykket
-    // opp. Reparer-visningen har hele lista og en knapp per alarm.
+    // Deletion no longer happens from here. Device settings can only show two lines
+    // of a label, so the list of alarms was cut off, and a slot number pointed to the
+    // wrong alarm anyway as soon as another was deleted and the rest moved up. The
+    // Repair view has the whole list and a button per alarm.
     if (settings.daysPreset && settings.daysPreset !== 'custom') {
       await this._applyDaysPreset(settings.daysPreset).catch((error) =>
-        this.error('Kunne ikke bruke hurtigvalget', error));
+        this.error('Could not apply the preset', error));
     }
 
     if (settings.applyOnSave === false) return;
 
-    // Feil fra en lagring skjer etter at Homey har svart «lagret», sa uten en
-    // advarsel pa enheten ville brukeren sett suksess og ingen alarm.
+    // Errors from a save occur after Homey has answered "saved", so without a warning
+    // on the device the user would see success and no alarm.
     try {
       await this._createFromSettings();
       await this.unsetWarning().catch(() => {});
     } catch (error) {
-      this.error('Kunne ikke bruke innstillingene', error);
+      this.error('Could not apply the settings', error);
       await this.setWarning(error.message).catch(() => {});
     }
   }
@@ -119,9 +119,9 @@ class RoomDevice extends Homey.Device {
     this._detach();
   }
 
-  // onUninit dekker at appen stopper. Sletter brukeren enheten, er det
-  // onDeleted som kommer — og uten denne ble lytteren stående igjen og skrev
-  // til en enhet som ikke finnes lenger, så lenge appen kjørte.
+  // onUninit covers the app stopping. If the user deletes the device, onDeleted is
+  // what arrives, and without it the listener stayed behind and wrote to a device
+  // that no longer existed, for as long as the app ran.
   async onDeleted() {
     this._detach();
   }
@@ -132,9 +132,9 @@ class RoomDevice extends Homey.Device {
     this._onAlarms = null;
   }
 
-  // Enheter som ble paret FØR disse innstillingene fantes, får dem ikke
-  // etterfylt av Homey. Da er feltene tomme på nettopp de enhetene som har
-  // vært der lengst, og «Opprett alarm» feiler på et tidspunkt som aldri ble satt.
+  // Devices paired BEFORE these settings existed do not get them backfilled by
+  // Homey. The fields are then empty on exactly the devices that have been there
+  // longest, and "Create alarm" fails on a time that was never set.
   async _fillMissingSettings() {
     const defaults = {
       applyOnSave: true,
@@ -160,34 +160,34 @@ class RoomDevice extends Homey.Device {
     }
 
     if (Object.keys(missing).length === 0) return;
-    this.log('Fyller inn manglende standardinnstillinger:', Object.keys(missing).join(', '));
+    this.log('Filling in missing default settings:', Object.keys(missing).join(', '));
     await this.setSettings(missing);
   }
 
-  // Navnene pa lydene du kan skrive inn i «Lyd»-feltet over.
+  // The names of the sounds you can type into the "Sound" field above.
   //
-  // Kompakt og med et antall bakerst, fordi Homey viser bare TO LINJER av et
-  // etikettfelt: med en linje per lyd sto det to av ni, og de sju andre fantes
-  // ikke for den som leste. Tjenestemerkingen «(radio)» er droppet her — den
-  // stjeler plass uten a hore med i navnet du skal skrive.
+  // Compact and with a count, because Homey shows only TWO LINES of a label field:
+  // with one line per sound there were two of nine, and the other seven did not
+  // exist for the reader. The "(radio)" service tag is left out here: it takes up
+  // space without being part of the name you have to type.
   async _refreshSourceList() {
     const sources = await this.homey.app.listSources();
     const language = this.homey.i18n.getLanguage();
 
     const names = sources.map((source) => source.displayTitle || source.title);
-    // Antallet star FORST. Star det bakerst, er det nettopp det som klippes
-    // bort — og da ser lista komplett ut selv om den ikke er det.
+    // The count comes FIRST. Put last, it is exactly what gets clipped off, and the
+    // list then looks complete even when it is not.
     const count = language === 'no' ? `${names.length} lyder:` : `${names.length} sounds:`;
     const listing = `${count} ${names.join(', ')}`;
 
     if (this.getSettings().availableSources !== listing) {
       await this.setSettings({ availableSources: listing })
-        .catch((error) => this.error('Kunne ikke oppdatere lydlista', error));
+        .catch((error) => this.error('Could not update the sound list', error));
     }
   }
   async _createFromSettings() {
     const settings = this.getSettings();
-    this.log('Opprett alarm, innstillinger:', JSON.stringify(settings));
+    this.log('Create alarm, settings:', JSON.stringify(settings));
 
     const time = normalizeTime(settings.newTime);
     if (!time) {
@@ -207,20 +207,20 @@ class RoomDevice extends Homey.Device {
     const recurrence = daysToRecurrence(days);
     if (!recurrence) throw new Error(this.homey.__('error.noDays'));
 
-    // Kilden skrives som tekst fordi nedtrekk i enhetsinnstillinger må
-    // deklareres statisk, og favorittlista er ikke kjent på forhånd.
+    // The source is typed as text because dropdowns in device settings must be
+    // declared statically, and the list of favourites is not known in advance.
     const sources = await this.homey.app.listSources();
     const source = findSourceByTitle(sources, settings.newSource);
     if (!source) {
-      // Hele lista i feilmeldingen: brukeren skal slippe å gjette hva som er
-      // gyldig når navnet ikke traff.
+      // The whole list in the error message: the user should not have to guess what is
+      // valid when the name did not match.
       const names = sources.map((candidate) => candidate.title).join(', ');
       throw new Error(`${this.homey.__('error.unknownSource')} ${names}`);
     }
 
-    // Lagre skal alltid gjelde, uten at brukeren må huske et kryss. Da MÅ
-    // opprettelsen være idempotent: uten dette ville hver volumjustering blitt
-    // en ny alarm i stedet for en endring av den som allerede finnes.
+    // Saving must always apply, without the user having to remember a checkbox. So
+    // creation MUST be idempotent: without this, every volume adjustment would become
+    // a new alarm instead of a change to the one that already exists.
     const client = await this.homey.app.getClient();
     const resolve = await this.homey.app.roomResolver();
     const existing = findEquivalentAlarm(
@@ -230,9 +230,9 @@ class RoomDevice extends Homey.Device {
     );
 
     if (existing) {
-      // Rommet har allerede en alarm på dette klokkeslettet, og Sonos tillater
-      // ikke to. Den oppdateres med alt fra malen i stedet — ellers ville
-      // opprettelsen feilet med UPnP 801.
+      // The room already has an alarm at this time, and Sonos does not allow two. It is
+      // updated with everything from the template instead, otherwise creation would
+      // fail with UPnP 801.
       await this.homey.app.applyChange(existing.id, {
         recurrence,
         volume: Number(settings.newVolume),
@@ -241,7 +241,7 @@ class RoomDevice extends Homey.Device {
         programMetaData: source.metadata,
         playMode: source.uri === BUZZER_URI || source.radio ? 'NORMAL' : 'SHUFFLE',
       });
-      this.log(`Alarm ${existing.id} fantes på ${time} — oppdatert i stedet for duplisert`);
+      this.log(`Alarm ${existing.id} already existed at ${time}, updated instead of duplicated`);
       return;
     }
 
@@ -254,16 +254,16 @@ class RoomDevice extends Homey.Device {
       sourceId: source.id,
     });
 
-    this.log(`Alarm ${created.id} opprettet fra rom-enheten (${source.title})`);
+    this.log(`Alarm ${created.id} created from the room device (${source.title})`);
   }
 
   async _apply(alarms) {
-    // Er rommet borte fra topologien akkurat nå — midt i en omstart, eller i et
-    // halvferdig svar — vet vi ikke hvilke alarmer som hører til det. Å skrive
-    // «ingen alarmer» da ville slått av brytaren og fyrt et flow-kort på en
-    // endring som aldri skjedde.
+    // If the room is missing from the topology right now (in the middle of a restart,
+    // or in a half-finished reply), we do not know which alarms belong to it. Writing
+    // "no alarms" then would turn off the switch and fire a Flow card for a change
+    // that never happened.
     if (!await this.homey.app.knowsRoom(this.roomUUID)) {
-      this.log('Rommet finnes ikke i topologien akkurat nå — beholder verdiene');
+      this.log('The room is not in the topology right now, keeping the values');
       await this.setUnavailable(this.homey.__('error.roomMissing')).catch(() => {});
       return;
     }
@@ -273,14 +273,14 @@ class RoomDevice extends Homey.Device {
     const mine = alarmsForRoom(alarms, resolve, this.roomUUID);
 
     const language = this.homey.i18n.getLanguage();
-    // Sonos-tidspunkter er veggklokke i husstandens sone, mens appen kjører med
-    // TZ=UTC. Uten Homeys egen sone ville «neste alarm» regnet i UTC og lagt
-    // alarmen på feil ukedag for alt som ligger nær midnatt.
+    // Sonos times are wall clock in the household's zone, while the app runs with
+    // TZ=UTC. Without Homey's own zone, "next alarm" would be computed in UTC and put
+    // the alarm on the wrong weekday for anything close to midnight.
     const next = nextAlarm(mine, new Date(), this._timeZone());
 
-    // «På» betyr at minst én alarm i rommet er aktiv. Å kreve at alle er på
-    // ville gjort brytaren av i det vanlige tilfellet der ett av flere
-    // tidspunkt står avslått.
+    // "On" means that at least one alarm in the room is active. Requiring all of them
+    // to be on would turn the switch off in the common case where one of several
+    // times is disabled.
     await this._set('onoff', mine.some((alarm) => alarm.enabled));
     await this._set('sonos_room_count', mine.length);
     await this._set('sonos_room_summary', describeRoom(mine, language, next && next.alarm));
@@ -288,29 +288,29 @@ class RoomDevice extends Homey.Device {
       ? formatTime(next.at)
       : (language === 'no' ? 'Ingen' : 'None'));
 
-    // Etiketten oppdateres ved hver polling, så numrene i nedtrekket alltid
-    // svarer til noe som faktisk finnes. Etiketter kan settes ved kjøring —
-    // nedtrekk kan ikke, og det er hele grunnen til at det er nummer og ikke navn.
-    // Lydlista ble tidligere fylt bare ved oppstart, så en favoritt du
-    // stjernemerket etterpå manglet i nettopp den lista hintet ber deg kopiere
-    // fra. Kildene er bufret i appen, så dette koster ingenting mellom hentingene.
-    await this._refreshSourceList().catch((error) => this.error('Kunne ikke liste lydkilder', error));
+    // The label is updated on every poll, so the numbers in the dropdown always match
+    // something that actually exists. Labels can be set at runtime, dropdowns cannot,
+    // and that is the whole reason it is a number and not a name.
+    // The sound list used to be filled only at startup, so a favourite you starred
+    // afterwards was missing from exactly the list the hint asks you to copy from.
+    // The sources are cached in the app, so this costs nothing between fetches.
+    await this._refreshSourceList().catch((error) => this.error('Could not list sound sources', error));
   }
 
-  // Sonen Homey står i. Feiler oppslaget, eller gir det noe annet enn en
-  // streng, faller vi tilbake på prosessens egen sone — samme oppførsel som før
-  // dette fantes. En manglende sone skal aldri stoppe oppdateringen av rommet.
+  // The zone Homey is in. If the lookup fails, or returns something other than a
+  // string, we fall back to the process's own zone, the same behaviour as before
+  // this existed. A missing zone must never stop the room from updating.
   _timeZone() {
     try {
       const zone = this.homey.clock.getTimezone();
       if (typeof zone !== 'string' || !zone) return null;
-      // Intl kaster på et sonenavn den ikke kjenner, og det kastet ville
-      // avbrutt hele oppdateringen av rommet. Vi prøver den her, der en feil
-      // bare koster oss tidssonen.
+      // Intl throws on a zone name it does not know, and that throw would abort the
+      // whole update of the room. We try it here, where a failure only costs us the
+      // time zone.
       Intl.DateTimeFormat(undefined, { timeZone: zone });
       return zone;
     } catch (error) {
-      this.error('Ubrukelig tidssone fra Homey — regner i prosessens egen', error);
+      this.error('Unusable time zone from Homey, computing in the process zone', error);
       return null;
     }
   }
@@ -319,7 +319,7 @@ class RoomDevice extends Homey.Device {
     if (!this.hasCapability(capability)) return;
     if (this.getCapabilityValue(capability) === value) return;
     await this.setCapabilityValue(capability, value)
-      .catch((error) => this.error(`Kunne ikke sette ${capability}`, error));
+      .catch((error) => this.error(`Could not set ${capability}`, error));
   }
 }
 

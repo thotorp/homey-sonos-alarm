@@ -1,14 +1,14 @@
 <!--
-  Reparasjonsvisning for en rom-enhet.
+  Repair view for a room device.
 
-  Dette er stedet der lydvalget KAN være et ekte nedtrekk. Enhetsinnstillinger
-  har statiske nedtrekk kompilert inn i manifestet, men en repair-visning er
-  egen HTML med session.setHandler — akkurat som paringen — så lista hentes
-  live fra brukerens eget anlegg.
+  This is the place where the sound choice CAN be a real dropdown. Device
+  settings have static dropdowns compiled into the manifest, but a repair view
+  is our own HTML with session.setHandler, just like pairing, so the list is
+  fetched live from the user's own system.
 
-  Åpnes fra enhetens meny: Reparer.
+  Opened from the device menu: Repair.
 
-  Homey injiserer homey.js selv — ikke legg den inn her.
+  Homey injects homey.js itself: do not add it here.
 -->
 <style>
   .sa { padding: 0 16px; line-height: 1.5; overflow-x: hidden; }
@@ -91,8 +91,8 @@
 </div>
 
 <script type="application/javascript">
-// Egen funksjon: alle visninger i en sesjon deler ett globalt skop, og to som
-// deklarerer samme navn med const dreper hele skriptet.
+// A separate function: all views in a session share one global scope, and two that
+// declare the same name with const kill the whole script.
 (function () {
   var resultEl = document.getElementById('result');
 
@@ -108,7 +108,7 @@
     return false;
   };
 
-  try { Homey.setTitle(t('newTitle')); } catch (error) { /* pynt */ }
+  try { Homey.setTitle(t('newTitle')); } catch (error) { /* cosmetic */ }
 
   var sourceEl = document.getElementById('source');
   var timeEl = document.getElementById('time');
@@ -164,7 +164,7 @@
     return 'ON_' + days.join('');
   }
 
-  // Her ligger hele poenget: lista hentes ved kjøring fra brukerens anlegg.
+  // This is the whole point: the list is fetched at runtime from the user's system.
   sourceEl.innerHTML = '<option value="buzzer">' + t('loading') + '</option>';
   Homey.emit('getSources', null, function (error, list) {
     if (error || !list || list.length === 0) {
@@ -181,8 +181,8 @@
     }
   });
 
-  // Forhåndsutfylt fra malen som ligger på enheten, så visningen fortsetter
-  // der innstillingene slapp i stedet for å nullstille dem.
+  // Prefilled from the template on the device, so the view carries on where the
+  // settings left off instead of resetting them.
   Homey.emit('getTemplate', null, function (error, template) {
     if (error || !template) return;
     if (template.time) timeEl.value = template.time;
@@ -193,9 +193,9 @@
     if (template.days) applyPreset(template.days);
   });
 
-  // Lista over alarmene som allerede finnes. Hver rad far sin egen knapp — et
-  // plassnummer ville pekt pa feil alarm sa snart en annen ble slettet og
-  // resten rykket opp.
+  // The list of the alarms that already exist. Each row gets its own button: a slot
+  // number would point to the wrong alarm as soon as another was deleted and the
+  // rest moved up.
   var listEl = document.getElementById('alarmList');
   document.getElementById('existingLabel').textContent = t('existing');
   document.getElementById('listLoading').textContent = t('loading');
@@ -217,7 +217,7 @@
 
       var grow = document.createElement('div');
       grow.className = 'grow';
-      // textContent, ikke innerHTML: navnene kommer fra Sonos.
+      // textContent, not innerHTML: the names come from Sonos.
       grow.textContent = alarm.time + '  ' + alarm.when;
       if (!alarm.enabled) {
         var off = document.createElement('span');
@@ -230,12 +230,12 @@
       button.type = 'button';
       button.textContent = t('deleteOne');
       button.addEventListener('click', function () {
-        // Sletting kan ikke angres, og alarmen forsvinner ogsa fra Sonos-appen.
+        // Deletion cannot be undone, and the alarm also disappears from the Sonos app.
         //
-        // Homey.confirm i en pare-/reparasjonsvisning tar INGEN callback — den
-        // returnerer et lofte. Sendes en funksjon som andre argument, blir den
-        // lest som «icon» og aldri kalt, og et trykk pa Ja gjor ingenting.
-        // Innstillingssiden har motsatt signatur; de to API-ene er ikke like.
+        // Homey.confirm in a pairing/repair view takes NO callback: it returns a promise.
+        // A function passed as the second argument is read as "icon" and never called,
+        // and pressing Yes does nothing. The settings page has the opposite signature;
+        // the two APIs are not the same.
         Homey.confirm(t('confirmDelete') + ' ' + alarm.time + ' ' + alarm.when, null)
           .then(function (ok) {
             if (!ok) return;
@@ -285,11 +285,11 @@
       createBtn.disabled = false;
       if (error) { show(t('createFailed') + (error.message || error), 'bad'); return; }
       show(t('created'), 'ok');
-      // Visningen blir staaende. Den lukket seg selv den gang den bare kunne
-      // lage en alarm og var ferdig — na lister den ogsaa alarmene og sletter
-      // dem, og da er det rart at du kastes ut av a lage en mens du kan slette
-      // fem pa rad. Lista hentes pa nytt sa den nye alarmen dukker opp med det
-      // samme. Lukk med krysset naar du er ferdig.
+      // The view stays open. It used to close itself back when it could only create an
+      // alarm and was done; now it also lists and deletes alarms, and then it is odd to
+      // be thrown out for creating one when you can delete five in a row. The list is
+      // fetched again so the new alarm shows up right away. Close with the X when you
+      // are done.
       loadAlarms();
     });
   });

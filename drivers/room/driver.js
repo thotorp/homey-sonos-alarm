@@ -7,12 +7,12 @@ const { describeRecurrence } = require('../../lib/recurrence');
 const { sortedByTime } = require('../../lib/room-summary');
 
 class RoomDriver extends Homey.Driver {
-  // Ingen egen paringsvisning: rommene kommer fra topologien, og appen finner
-  // en høyttaler selv. list_devices-malen er første visning her, og da kaller
-  // Homey onPairListDevices av seg selv.
-  // Reparasjonsvisningen er det ENESTE stedet på en ferdig lagt til enhet der
-  // et nedtrekk kan fylles ved kjøring. Enhetsinnstillinger har statiske
-  // nedtrekk kompilert inn i manifestet; her er det egen HTML med handlere.
+  // No pairing view of its own: the rooms come from the topology, and the app finds
+  // a speaker itself. The list_devices template is the first view here, so Homey
+  // calls onPairListDevices on its own.
+  // The repair view is the ONLY place on an already added device where a dropdown
+  // can be filled at runtime. Device settings have static dropdowns compiled into
+  // the manifest; here it is our own HTML with handlers.
   async onRepair(session, device) {
     session.setHandler('getSources', async () => {
       const sources = await this.homey.app.listSources();
@@ -24,8 +24,8 @@ class RoomDriver extends Homey.Driver {
       }));
     });
 
-    // Visningen starter der malen på enheten står, i stedet for å nullstille
-    // valgene brukeren allerede har gjort i innstillingene.
+    // The view starts from where the template on the device is, instead of resetting
+    // the choices the user has already made in the settings.
     session.setHandler('getTemplate', () => {
       const settings = device.getSettings();
       const days = [
@@ -42,10 +42,9 @@ class RoomDriver extends Homey.Driver {
       };
     });
 
-    // Alarmene i rommet, ferdig formulert. Enhetsinnstillingene kan bare vise
-    // to linjer av en etikett, sa hele lista hoerer hjemme her — og her kan hver
-    // alarm ha sin egen knapp i stedet for et plassnummer som flytter seg naar
-    // noe slettes.
+    // The alarms in the room, ready-worded. Device settings can only show two lines
+    // of a label, so the whole list belongs here, and here each alarm can have its
+    // own button instead of a slot number that shifts when something is deleted.
     session.setHandler('listAlarms', async () => {
       const language = this.homey.i18n.getLanguage();
       const mine = await this.homey.app.alarmsInRoom(String(device.getData().id));
@@ -59,13 +58,13 @@ class RoomDriver extends Homey.Driver {
     });
 
     session.setHandler('deleteAlarm', async ({ id }) => {
-      this.log('Sletter alarm ' + id + ' fra reparasjonsvisningen');
+      this.log('Deleting alarm ' + id + ' from the repair view');
       await this.homey.app.deleteAlarm(String(id));
       return { ok: true };
     });
 
     session.setHandler('createAlarm', async (input) => {
-      this.log('createAlarm fra reparasjon:', JSON.stringify(input));
+      this.log('createAlarm from repair:', JSON.stringify(input));
       const created = await this.homey.app.createAlarm({
         roomUUID: String(device.getData().id),
         startTime: input.startTime,
@@ -83,13 +82,13 @@ class RoomDriver extends Homey.Driver {
     const known = new Set(this.getDevices().map((device) => String(device.getData().id)));
 
     const fresh = rooms.filter((room) => !known.has(room.uuid));
-    this.log(`Fant ${rooms.length} rom, ${fresh.length} ikke lagt til fra før`);
+    this.log(`Found ${rooms.length} rooms, ${fresh.length} not added before`);
 
     return fresh.map((room) => ({
       name: room.name,
       data: {
-        // Koordinatorens UUID er romets identitet. Den er stabil så lenge
-        // rommet finnes, og overlever at alarmer kommer og går.
+        // The coordinator's UUID is the room's identity. It is stable for as long as the
+        // room exists, and survives alarms coming and going.
         id: room.uuid,
       },
     }));

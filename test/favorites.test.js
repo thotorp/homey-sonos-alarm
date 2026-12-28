@@ -10,34 +10,34 @@ const {
 const { BUZZER_URI } = require('../lib/alarm-clock');
 const { BROWSE_FAVORITES_RESPONSE, BROWSE_PLAYLISTS_RESPONSE } = require('./fixtures');
 
-// Kildelista bygges av to kall. Hjelperen holder testene lesbare.
+// The source list is built from two calls. The helper keeps the tests readable.
 const allSources = (language = 'no') => listSources({
   favoritesXml: BROWSE_FAVORITES_RESPONSE,
   playlistsXml: BROWSE_PLAYLISTS_RESPONSE,
 }, language);
 
-test('leser favorittene som kan spilles', () => {
+test('reads the favourites that can be played', () => {
   const favorites = parseFavorites(BROWSE_FAVORITES_RESPONSE);
   assert.deepStrictEqual(favorites.map((f) => f.title), ['NRK mP3', 'Starred']);
 });
 
-test('hopper over favoritter uten spillbar kilde', () => {
-  // «Populært nå» er en beholder i Sonos' radiomeny uten <res>. Tilbys den som
-  // alarmkilde, lager man en alarm som aldri gir lyd.
+test('skips favourites without a playable source', () => {
+  // "Populært nå" is a container in Sonos' radio menu without <res>. Offered as an
+  // alarm source, it makes an alarm that never makes a sound.
   const titles = parseFavorites(BROWSE_FAVORITES_RESPONSE).map((f) => f.title);
   assert.ok(!titles.includes('Populært nå'));
 });
 
-test('dekoder URI-en ett lag, så ampersandene blir ekte', () => {
+test('decodes the URI one layer, so the ampersands become real', () => {
   const radio = parseFavorites(BROWSE_FAVORITES_RESPONSE)[0];
   assert.ok(radio.uri.includes('&flags=8232'));
   assert.ok(!radio.uri.includes('&amp;'));
 });
 
-test('dekoder resMD to lag, så metadata blir gyldig DIDL', () => {
-  // Dette er lagdelingen som er lett å bomme på: resMD er escapet inni en
-  // allerede escapet Result. Dekodes bare ett lag, får alarmen en streng full
-  // av &lt; og Sonos avviser den.
+test('decodes resMD two layers, so the metadata becomes valid DIDL', () => {
+  // This is the layering that is easy to get wrong: resMD is escaped inside an
+  // already escaped Result. Decode only one layer and the alarm gets a string full
+  // of &lt; and Sonos rejects it.
   const radio = parseFavorites(BROWSE_FAVORITES_RESPONSE)[0];
   assert.ok(radio.metadata.startsWith('<DIDL-Lite'));
   assert.ok(radio.metadata.includes('<dc:title>NRK mP3</dc:title>'));
@@ -45,20 +45,20 @@ test('dekoder resMD to lag, så metadata blir gyldig DIDL', () => {
   assert.ok(!radio.metadata.includes('&lt;'));
 });
 
-test('kjenner igjen radio kontra spilleliste', () => {
+test('tells radio from playlist', () => {
   const [radio, playlist] = parseFavorites(BROWSE_FAVORITES_RESPONSE);
   assert.strictEqual(radio.radio, true);
   assert.strictEqual(playlist.radio, false);
 });
 
-test('isRadio dekker formene Sonos bruker', () => {
+test('isRadio covers the forms Sonos uses', () => {
   assert.ok(isRadio('x-sonosapi-stream:r%3a401782?sid=268'));
   assert.ok(isRadio('x-rincon-mp3radio://stream.example/live'));
   assert.ok(!isRadio(BUZZER_URI));
   assert.ok(!isRadio('x-rincon-cpcontainer:1006286cspotify'));
 });
 
-test('kildelista har den innebygde tonen først', () => {
+test('the source list has the built-in chime first', () => {
   const sources = allSources();
   assert.strictEqual(sources[0].id, 'buzzer');
   assert.strictEqual(sources[0].uri, BUZZER_URI);
@@ -66,30 +66,30 @@ test('kildelista har den innebygde tonen først', () => {
   assert.strictEqual(sources[0].title, 'Sonos chime');
 });
 
-test('kilder kan slås opp på id', () => {
+test('sources can be looked up by id', () => {
   const sources = allSources();
   const radio = findSource(sources, sources[1].id);
   assert.strictEqual(radio.title, 'NRK mP3');
   assert.strictEqual(findSource(sources, 'finnes-ikke'), null);
 });
 
-test('merker Spotify-spillelister som Spotify', () => {
-  // «Starred» alene sier ingenting om hvor musikken kommer fra.
+test('marks Spotify playlists as Spotify', () => {
+  // "Starred" alone says nothing about where the music comes from.
   const sources = allSources();
   const starred = sources.find((source) => source.title === 'Starred');
   assert.strictEqual(starred.service, 'Spotify');
   assert.strictEqual(describeSource(starred), 'Starred (Spotify)');
 });
 
-test('merker radiostasjoner som radio', () => {
+test('marks radio stations as radio', () => {
   const sources = allSources();
   const radio = sources.find((source) => source.title === 'NRK mP3');
   assert.strictEqual(describeSource(radio), 'NRK mP3 (radio)');
 });
 
-test('generiske merkelapper oversettes, egennavn står', () => {
-  // Appen er engelsk med norsk som tilvalg. «Spotify» er et egennavn og skal
-  // se likt ut på begge språk; «playlist» er en kategori og oversettes.
+test('generic labels are translated, proper nouns stay', () => {
+  // The app is English with Norwegian as an option. "Spotify" is a proper noun and
+  // should look the same in both languages; "playlist" is a category and is translated.
   const sources = allSources();
   const playlist = sources.find((source) => source.title === 'FTS');
   const starred = sources.find((source) => source.title === 'Starred');
@@ -99,17 +99,17 @@ test('generiske merkelapper oversettes, egennavn står', () => {
   assert.strictEqual(describeSource(starred, 'no'), 'Starred (Spotify)');
 });
 
-test('den innebygde tonen får ingen tjenestemerking', () => {
+test('the built-in chime gets no service label', () => {
   const sources = allSources();
   assert.strictEqual(sources[0].service, '');
-  // Ingen parentes med tjeneste — den innebygde tonen kommer ikke fra noen.
+  // No parenthesised service: the built-in chime does not come from one.
   assert.ok(!describeSource(sources[0]).includes('('));
 });
 
-test('tonen vises på brukerens språk, men slås opp på det faste navnet', () => {
-  // displayTitle er visningsnavnet; title er nøkkelen findSourceByTitle bruker
-  // og må være lik på alle språk, ellers ville en lagret innstilling sluttet å
-  // virke idet brukeren byttet språk.
+test('the chime is shown in the chosen language, but looked up by the fixed name', () => {
+  // displayTitle is the display name; title is the key findSourceByTitle uses and
+  // must be the same in every language, otherwise a stored setting would stop
+  // working the moment the user changed language.
   const { listSources } = require('../lib/favorites');
   const norwegian = listSources({ favoritesXml: '', playlistsXml: '' }, 'no')[0];
   const english = listSources({ favoritesXml: '', playlistsXml: '' }, 'en')[0];
@@ -120,9 +120,9 @@ test('tonen vises på brukerens språk, men slås opp på det faste navnet', () 
   assert.strictEqual(describeSource(english, 'en'), 'Sonos chime');
 });
 
-// Escapingen ligger i to lag: DIDL-en er escapet inni <Result>, og tegnene i
-// selve DIDL-en er escapet der igjen. En favoritt som HETER «P4 Rock & Pop»
-// står derfor som «P4 Rock &amp;amp; Pop» i svaret fra høyttaleren.
+// The escaping is in two layers: the DIDL is escaped inside <Result>, and the
+// characters in the DIDL itself are escaped there again. A favourite NAMED
+// "P4 Rock & Pop" therefore appears as "P4 Rock &amp;amp; Pop" in the speaker's reply.
 function browseResponse(inner) {
   const escaped = inner
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -130,9 +130,9 @@ function browseResponse(inner) {
     + '</u:BrowseResponse></s:Body></s:Envelope>';
 }
 
-test('ampersand i et favorittnavn kommer hele veien ut', () => {
-  // Navnet er nøkkelen kilden slås opp på. Uten dekodingen het favoritten
-  // «P4 Rock &amp; Pop» i hver liste, og å skrive det ekte navnet ga ingen treff.
+test('an ampersand in a favourite name comes all the way through', () => {
+  // The name is the key the source is looked up by. Without the decoding the
+  // favourite was "P4 Rock &amp; Pop" in every list, and typing the real name gave no match.
   const xml = browseResponse(
     '<DIDL-Lite><item id="FV:2/1"><dc:title>P4 Rock &amp; Pop</dc:title>'
     + '<res>x-sonosapi-stream:s1234?sid=254</res>'
@@ -148,9 +148,9 @@ test('ampersand i et favorittnavn kommer hele veien ut', () => {
   assert.strictEqual(describeSource(sources[1], 'en'), 'P4 Rock & Pop (radio)');
 });
 
-test('ampersand i et spillelistenavn dobbeltescapes ikke i metadataen', () => {
-  // playlistMetadata escaper tittelen på nytt. Uten dekodingen først ble
-  // «Chill & Relax» sendt til Sonos som «Chill &amp;amp; Relax».
+test('an ampersand in a playlist name is not double-escaped in the metadata', () => {
+  // playlistMetadata escapes the title again. Without decoding first,
+  // "Chill & Relax" was sent to Sonos as "Chill &amp;amp; Relax".
   const xml = browseResponse(
     '<DIDL-Lite><container id="SQ:12"><dc:title>Chill &amp; Relax</dc:title>'
     + '<res>file:///jffs/settings/savedqueues.rsq#12</res></container></DIDL-Lite>',
@@ -162,10 +162,10 @@ test('ampersand i et spillelistenavn dobbeltescapes ikke i metadataen', () => {
   assert.ok(!playlist.metadata.includes('&amp;amp;'));
 });
 
-test('en kilde kan slås opp både på id og på URI', () => {
-  // Innstillingssiden kjenner alarmens lyd som dens ProgramURI. For den
-  // innebygde tonen er den «x-rincon-buzzer:0», mens kildens id er «buzzer» —
-  // uten oppslag på URI feilet enhver lagring av en chime-alarm.
+test('a source can be looked up both by id and by URI', () => {
+  // The settings page knows the alarm's sound as its ProgramURI. For the built-in
+  // chime that is "x-rincon-buzzer:0", while the source id is "buzzer": without
+  // lookup by URI, every save of a chime alarm failed.
   const sources = listSources({ favoritesXml: '', playlistsXml: '' }, 'en');
 
   assert.strictEqual(findSource(sources, 'buzzer').id, 'buzzer');
@@ -174,57 +174,57 @@ test('en kilde kan slås opp både på id og på URI', () => {
   assert.strictEqual(findSource(sources, ''), null);
 });
 
-test('kategorien utledes av URI, ikke av Sonos-beskrivelsen', () => {
-  // r:description er upålitelig: radiostasjoner ga «myTuner Radio», mens en
-  // spilleliste ga «Etter Eletro Is My Life Vip» — tittelen om igjen som støy.
+test('the category is derived from the URI, not from the Sonos description', () => {
+  // r:description is unreliable: radio stations gave "myTuner Radio", while a
+  // playlist gave "Etter Eletro Is My Life Vip", the title repeated as noise.
   assert.strictEqual(serviceOf('x-rincon-cpcontainer:1006spotify%3Aplaylist%3Ax'), 'Spotify');
   assert.strictEqual(serviceOf('x-sonosapi-stream:r%3a401782?sid=268'), 'radio');
   assert.strictEqual(serviceOf('x-sonos-http:track%3a634252554.mp3?sid=160'), 'music');
   assert.strictEqual(serviceOf('x-rincon-buzzer:0'), '');
 });
 
-test('finner kilde på navn, uavhengig av store bokstaver', () => {
+test('finds a source by name, regardless of case', () => {
   const sources = allSources();
   assert.strictEqual(findSourceByTitle(sources, 'nrk mp3').title, 'NRK mP3');
   assert.strictEqual(findSourceByTitle(sources, '  NRK mP3 ').title, 'NRK mP3');
 });
 
-test('tom tekst og «Sonos-tone» gir den innebygde tonen', () => {
+test('empty text and "Sonos-tone" give the built-in chime', () => {
   const sources = allSources();
   assert.strictEqual(findSourceByTitle(sources, '').id, 'buzzer');
   assert.strictEqual(findSourceByTitle(sources, 'Sonos-tone').id, 'buzzer');
   assert.strictEqual(findSourceByTitle(sources, 'buzzer').id, 'buzzer');
 });
 
-test('delvis treff godtas bare når det er entydig', () => {
+test('a partial match is accepted only when unambiguous', () => {
   const sources = allSources();
   assert.strictEqual(findSourceByTitle(sources, 'NRK').title, 'NRK mP3');
-  // «r» finnes i både NRK mP3 og Starred — da skal den nekte å gjette.
+  // "r" is in both NRK mP3 and Starred: it must refuse to guess.
   assert.strictEqual(findSourceByTitle(sources, 'r'), null);
 });
 
-test('ukjent navn gir null i stedet for en tilfeldig kilde', () => {
+test('an unknown name gives null instead of a random source', () => {
   const sources = allSources();
   assert.strictEqual(findSourceByTitle(sources, 'NRK P13'), null);
 });
 
-test('tomt svar gir bare den innebygde tonen', () => {
+test('an empty reply gives only the built-in chime', () => {
   const sources = listSources({ favoritesXml: '<Result></Result>', playlistsXml: '' }, 'no');
   assert.strictEqual(sources.length, 1);
   assert.strictEqual(sources[0].id, 'buzzer');
 });
 
-test('Sonos-spillelister kommer med, ikke bare favoritter', () => {
-  // FTS lå i SQ: og ikke blant favorittene, så den manglet helt i kildelista.
+test('Sonos playlists are included, not just favourites', () => {
+  // FTS was in SQ: and not among the favourites, so it was missing from the source list entirely.
   const playlist = allSources().find((source) => source.title === 'FTS');
-  assert.ok(playlist, 'FTS skal være en kilde');
+  assert.ok(playlist, 'FTS should be a source');
   assert.strictEqual(playlist.uri, 'file:///jffs/settings/savedqueues.rsq#0');
   assert.strictEqual(playlist.service, 'playlist');
 });
 
-test('spillelistas metadata bygges som gyldig DIDL', () => {
-  // Spillelister har ingen r:resMD, men innholdet er lokalt: cdudn er den faste
-  // RINCON_AssociatedZPUDN, ikke en kontobundet token. Derfor kan den bygges.
+test('the playlist metadata is built as valid DIDL', () => {
+  // Playlists have no r:resMD, but the content is local: cdudn is the fixed
+  // RINCON_AssociatedZPUDN, not an account-bound token. So it can be built.
   const playlist = allSources().find((source) => source.title === 'FTS');
   assert.ok(playlist.metadata.startsWith('<DIDL-Lite'));
   assert.ok(playlist.metadata.includes('<dc:title>FTS</dc:title>'));
@@ -232,7 +232,7 @@ test('spillelistas metadata bygges som gyldig DIDL', () => {
   assert.ok(playlist.metadata.includes('RINCON_AssociatedZPUDN'));
 });
 
-test('spillelister ligger etter favorittene', () => {
+test('playlists come after the favourites', () => {
   const titles = allSources().map((source) => source.title);
   assert.ok(titles.indexOf('FTS') > titles.indexOf('Starred'));
 });

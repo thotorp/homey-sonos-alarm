@@ -1,9 +1,9 @@
 <!--
-  Steg 2: legge til en alarm som finnes, eller lage en ny.
+  Step 2: add an alarm that exists, or create a new one.
 
-  All tekst hentes fra locales/. Appen er engelsk med norsk som tilvalg.
+  All text comes from locales/. The app is English with Norwegian as an option.
 
-  Homey injiserer homey.js selv — ikke legg den inn her.
+  Homey injects homey.js itself: do not add it here.
 -->
 <style>
   .sa { padding: 0 16px; line-height: 1.5; overflow-x: hidden; }
@@ -33,11 +33,11 @@
 </div>
 
 <script type="application/javascript">
-// Egen funksjon per visning: alle paringsvisningene deler ett globalt skop.
+// A separate function per view: all pairing views share one global scope.
 (function () {
   function t(key) { return Homey.__('pair.' + key); }
 
-  try { Homey.setTitle(t('chooseTitle')); } catch (error) { /* pynt */ }
+  try { Homey.setTitle(t('chooseTitle')); } catch (error) { /* cosmetic */ }
 
   document.getElementById('intro').textContent = t('chooseIntro');
   document.getElementById('existingTitle').textContent = t('chooseExisting');

@@ -1,16 +1,17 @@
 <!--
-  Steg 3a: lag en ny alarm.
+  Step 3a: create a new alarm.
 
-  Skrevet defensivt etter at en tidligere utgave feilet stille i paringsvinduet:
-  dagsknappene ble bygget i JavaScript, og da skriptet kastet der, forsvant ALT
-  som kom etter — knappene, volumlytteren og hentingen av rom. Symptomet var tre
-  urelaterte «feil» med én årsak, og ingen feilmelding noe sted. Derfor ligger
-  knappene i HTML, skriptet er ES5 i en egen funksjon, og window.onerror
-  skriver feilen synlig på siden.
+  Written defensively after an earlier version failed silently in the pairing
+  window: the day buttons were built in JavaScript, and when the script threw
+  there, EVERYTHING after it vanished: the buttons, the volume listener and the
+  fetching of rooms. The symptom was three unrelated "errors" with one cause,
+  and no error message anywhere. That is why the buttons are in the HTML, the
+  script is ES5 in its own function, and window.onerror writes the error
+  visibly on the page.
 
-  All tekst hentes fra locales/. Appen er engelsk med norsk som tilvalg.
+  All text comes from locales/. The app is English with Norwegian as an option.
 
-  Homey injiserer homey.js selv — ikke legg den inn her.
+  Homey injects homey.js itself: do not add it here.
 -->
 <style>
   .sa { padding: 0 16px; line-height: 1.5; overflow-x: hidden; }
@@ -19,27 +20,27 @@
   .sa select, .sa input[type="time"] { width: 100%; padding: 9px 10px; font-size: 1em;
               border: 1px solid rgba(128,128,128,0.4); border-radius: 6px;
               background: transparent; color: inherit; }
-  /* Ramme og innvendig luft må IKKE gjelde skyveren: da tegnes sporet et annet
-     sted enn der kontrollen ligger, og den ser fastlåst ut når man drar. */
+  /* Border and padding must NOT apply to the slider: the track is then drawn
+     somewhere other than where the control is, and it looks stuck when dragged. */
   .sa input[type="range"] { width: 100%; padding: 0; border: 0;
               background: transparent; height: 30px; }
-  /* Grid, ikke flex: med «flex: 1» krymper ikke knappene under tekstbredden,
-     og den sjuende havner utenfor skjermen. */
+  /* Grid, not flex: with "flex: 1" the buttons do not shrink below the text
+     width, and the seventh ends up off screen. */
   .sa .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
   .sa .presets button { min-width: 0; height: 32px; padding: 0; font-size: 0.78em;
               display: flex; align-items: center; justify-content: center;
               border-radius: 6px; cursor: pointer; border: 1px dashed rgba(128,128,128,0.5);
               background: transparent; color: inherit; opacity: 0.85; overflow: hidden; }
   .sa .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 6px; }
-  /* Flex i hver rute sentrerer teksten både vannrett og loddrett. Uten dette
-     satt dagene skjevt, siden knappene er smale og teksten ulik i bredde. */
+  /* Flex in each cell centres the text both horizontally and vertically. Without
+     this the days sat askew, since the buttons are narrow and the text widths differ. */
   .sa .days button { min-width: 0; height: 38px; padding: 0; font-size: 0.8em;
               display: flex; align-items: center; justify-content: center;
               text-align: center; border-radius: 6px; cursor: pointer;
               border: 1px solid rgba(128,128,128,0.4);
               background: transparent; color: inherit; overflow: hidden; }
-  /* Aksentblå, ikke nesten-svart: en mørk markering forsvinner i mørkt tema,
-     og da ser valgte dager ut som de ikke er valgt. */
+  /* Accent blue, not near-black: a dark highlight disappears in the dark theme,
+     and selected days then look unselected. */
   .sa .days button.on { background: #1f8fff; border-color: #1f8fff; color: #fff; }
   .sa .buttons { display: flex; gap: 10px; margin-top: 20px; }
   .sa .buttons button { flex: 1; padding: 10px; font-size: 0.95em; border-radius: 6px;
@@ -69,15 +70,15 @@
   <input id="time" type="time" value="07:00">
 
   <label id="daysLabel"></label>
-  <!-- Hurtigvalg: ukedager og helg er de to vanligste, og sju enkelttrykk for
-       dem er unødvendig tungvint. -->
+  <!-- Presets: weekdays and weekends are the two most common, and seven
+       individual presses for them is needlessly fiddly. -->
   <div class="presets">
     <button type="button" id="p-daily" data-days="0123456"></button>
     <button type="button" id="p-weekdays" data-days="12345"></button>
     <button type="button" id="p-weekends" data-days="06"></button>
   </div>
-  <!-- Ligger i HTML, ikke bygget i JS: en feil i skriptet skal ikke kunne
-       etterlate en tom rad. data-day er Sonos sin nummerering, søndag er 0. -->
+  <!-- In the HTML, not built in JS: an error in the script must not be able to
+       leave an empty row. data-day is Sonos' numbering, Sunday is 0. -->
   <div class="days" id="days">
     <button type="button" class="on" data-day="1" data-key="mon"></button>
     <button type="button" class="on" data-day="2" data-key="tue"></button>
@@ -98,7 +99,7 @@
 </div>
 
 <script type="application/javascript">
-// Egen funksjon per visning: alle paringsvisningene deler ett globalt skop.
+// A separate function per view: all pairing views share one global scope.
 (function () {
   var resultEl = document.getElementById('result');
 
@@ -110,14 +111,14 @@
 
   function t(key) { return Homey.__('pair.' + key); }
 
-  // Uten dette feiler siden stille, og flere ting ser ødelagte ut samtidig
-  // uten at noen av dem er den egentlige feilen.
+  // Without this the page fails silently, and several things look broken at once
+  // without any of them being the real fault.
   window.onerror = function (message, source, line) {
     show(t('scriptError') + message + ' (' + line + ')', 'bad');
     return false;
   };
 
-  try { Homey.setTitle(t('newTitle')); } catch (error) { /* pynt */ }
+  try { Homey.setTitle(t('newTitle')); } catch (error) { /* cosmetic */ }
 
   var roomEl = document.getElementById('room');
   var sourceEl = document.getElementById('source');
@@ -145,8 +146,8 @@
   }
   for (var i = 0; i < dayButtons.length; i++) bindDay(dayButtons[i]);
 
-  // Hurtigvalgene SETTER utvalget i stedet for å legge til, så to trykk aldri
-  // gir en blanding brukeren ikke ba om.
+  // The presets SET the selection instead of adding to it, so two presses never
+  // give a mix the user did not ask for.
   function applyPreset(digits) {
     for (var j = 0; j < dayButtons.length; j++) {
       var day = dayButtons[j].getAttribute('data-day');
@@ -170,7 +171,7 @@
   volumeEl.addEventListener('input', showVolume);
   volumeEl.addEventListener('change', showVolume);
 
-  // Samme regel som i lib/recurrence.js: alle sju dager er DAILY, ikke ON_0123456.
+  // Same rule as in lib/recurrence.js: all seven days is DAILY, not ON_0123456.
   function recurrence() {
     var days = [];
     for (var j = 0; j < dayButtons.length; j++) {
@@ -189,8 +190,8 @@
     roomEl.innerHTML = '<option value="">' + t('loading') + '</option>';
     show('', '');
 
-    // Uten denne blir «Laster …» stående for alltid hvis kallet henger, og man
-    // ser ingen forskjell på tregt og ødelagt.
+    // Without this, "Loading …" stays forever if the call hangs, and you cannot tell
+    // slow from broken.
     var timer = setTimeout(function () {
       if (!roomsLoaded) show(t('noAnswer'), 'bad');
     }, 12000);
@@ -212,8 +213,8 @@
     });
   }
 
-  // Kildene hentes ved siden av rommene. Feiler de, faller vi tilbake på den
-  // innebygde tonen framfor å blokkere hele skjemaet.
+  // The sources are fetched alongside the rooms. If they fail, we fall back to the
+  // built-in chime rather than blocking the whole form.
   function loadSources() {
     sourceEl.innerHTML = '<option value="buzzer">' + t('loading') + '</option>';
     Homey.emit('getSources', null, function (error, list) {
@@ -263,8 +264,8 @@
       show(t('created'), 'ok');
       Homey.createDevice(device, function (createError) {
         if (createError) {
-          // Alarmen finnes nå i Sonos selv om Homey-enheten feilet. Å si det
-          // høyt sparer brukeren for å lage den samme alarmen om igjen.
+          // The alarm now exists in Sonos even though the Homey device failed. Saying so
+          // out loud saves the user from creating the same alarm again.
           createBtn.disabled = false;
           show(t('createdButDeviceFailed') + (createError.message || createError)
              + t('addManually'), 'bad');

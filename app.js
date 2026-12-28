@@ -14,11 +14,11 @@ const {
   SETTING_HOST, SETTING_POLL, isValidHost, resolveHost, resolvePollSeconds, sortHosts,
 } = require('./lib/speaker-config');
 
-// Hvor mange hentinger på rad som må feile før vi mistenker at adressen er gal
-// og ikke at nettet hikket. Klienten er bufret for appens levetid, så en
-// høyttaler som har fått ny IP av DHCP — eller er byttet ut — ville ellers gjort
-// appen stille helt til noen startet den på nytt. Tre runder rir av et enkelt
-// hikk, og ved standard polling er det seks minutter før vi leter på nytt.
+// How many fetches in a row must fail before we suspect that the address is wrong
+// and not just a network hiccup. The client is cached for the lifetime of the app,
+// so a speaker that got a new IP from DHCP (or was replaced) would otherwise have
+// silenced the app until someone restarted it. Three rounds ride out a single
+// hiccup, and at the default polling rate it is six minutes before we search again.
 const FAILURES_BEFORE_REDISCOVERY = 3;
 
 class SonosAlarmApp extends Homey.App {
@@ -28,15 +28,15 @@ class SonosAlarmApp extends Homey.App {
     this._host = null;
     this._timer = null;
     this._failures = 0;
-    // Alle skrivinger går i én kø, og hver publisering merkes med rekkefølgen
-    // lesningen startet i. Se _write() og _publish().
+    // All writes go through one queue, and every publish is tagged with the order in
+    // which its read started. See _write() and _publish().
     this._writes = Promise.resolve();
     this._seq = 0;
     this._published = 0;
     this._topologyXml = null;
     this._topologyAt = 0;
-    // Enhetene lytter her i stedet for å polle hver for seg. Med én alarm per
-    // enhet ville N enheter gitt N kall mot samme høyttaler for samme svar.
+    // The devices listen here instead of polling separately. With one alarm per
+    // device, N devices would mean N calls to the same speaker for the same answer.
     this.alarms = new EventEmitter();
     this.alarms.setMaxListeners(0);
 
@@ -48,24 +48,24 @@ class SonosAlarmApp extends Homey.App {
     });
 
     this.restartPolling();
-    this.log(`Sonos Alarm v${this.manifest.version} startet`);
+    this.log(`Sonos Alarm v${this.manifest.version} started`);
   }
 
   async onUninit() {
     this.stopPolling();
   }
 
-  // ---- tilkobling ----
+  // ---- connection ----
 
-  // Adressen kan komme fra innstillingene eller fra SSDP. Alarmlista er
-  // husholdnings-global, så hvilken som helst høyttaler duger som inngang.
+  // The address can come from the settings or from SSDP. The alarm list is
+  // household-wide, so any speaker will do as the entry point.
   async getClient() {
     if (this._client) return this._client;
 
-    // Oppslaget kan ta sekunder — SSDP alene bruker fem. Uten å huske på det
-    // pågående forsøket startet hver enhet sitt eget søk ved oppstart: sju
-    // enheter ga sju parallelle SSDP-skanninger og sju klienter der seks ble
-    // kastet. Alle som spør venter derfor på det samme svaret.
+    // The lookup can take seconds: SSDP alone uses five. Without remembering the
+    // attempt in progress, every device started its own search at startup: seven
+    // devices gave seven parallel SSDP scans and seven clients, six of which were
+    // thrown away. Everyone who asks therefore waits for the same answer.
     if (!this._clientPromise) {
       this._clientPromise = this._connect()
         .finally(() => { this._clientPromise = null; });
@@ -92,36 +92,36 @@ class SonosAlarmApp extends Homey.App {
       host: address,
       log: (...args) => this.log('[sonos]', ...args),
     });
-    this.log(`Klient opprettet mot ${address} (${source})`);
+    this.log(`Client created for ${address} (${source})`);
     return this._client;
   }
 
-  // Alle skrivinger går gjennom denne køen. To flow-kort som endret samme alarm
-  // samtidig leste begge den gamle tilstanden og skrev hver sin fulle struktur,
-  // og den ene endringen forsvant sporløst. Sekvensiell skriving fjerner
-  // dessuten de sporadiske 402-ene Sonos gir når to UpdateAlarm treffer likt.
+  // All writes go through this queue. Two Flow cards changing the same alarm at
+  // once both read the old state and each wrote its own full structure, and one of
+  // the changes disappeared without a trace. Sequential writing also removes the
+  // sporadic 402s Sonos returns when two UpdateAlarm calls arrive together.
   _write(task) {
     const run = this._writes.then(() => task());
-    // Kjeden må overleve en feilet skriving, ellers ville én feil stanset alle
-    // senere skrivinger for resten av appens levetid.
+    // The chain must survive a failed write, otherwise one error would stop all
+    // later writes for the rest of the app's lifetime.
     this._writes = run.then(() => {}, () => {});
     return run;
   }
 
-  // Publisering merket med rekkefølgen lesningen startet i. En polling som
-  // begynte før en skriving kan ellers komme tilbake etterpå og kringkaste den
-  // gamle tilstanden: brytaren spretter tilbake i appen, og Homey fyrer et
-  // flow-kort på en endring som aldri skjedde.
+  // Publish tagged with the order in which the read started. A poll that began
+  // before a write could otherwise come back afterwards and broadcast the old
+  // state: the switch jumps back in the app, and Homey fires a Flow card for a
+  // change that never happened.
   _publish(alarms, seq) {
     if (seq < this._published) return;
     this._published = seq;
     this.alarms.emit('alarms', alarms);
   }
 
-  // SSDP svarer i tilfeldig rekkefølge, og blant svarerne er bundne suber og
-  // surroundhøyttalere. De duger teknisk — alarmlista er husholdnings-global —
-  // men en høyttaler som står alene er en stødigere inngang. Topologien vet
-  // hvem som er koordinator, så vi spør den første som svarer.
+  // SSDP replies arrive in random order, and among the responders are bonded subs
+  // and surround speakers. They work technically (the alarm list is
+  // household-wide), but a standalone speaker is a steadier entry point. The
+  // topology knows who is coordinator, so we ask the first one that replies.
   async _pickSpeaker(found) {
     const [first] = sortHosts(found);
 
@@ -129,48 +129,48 @@ class SonosAlarmApp extends Homey.App {
       const xml = await new SonosClient({ host: first, timeoutMs: 5000 }).zoneGroupState();
       const [coordinator] = sortHosts(coordinatorHosts(xml));
       if (coordinator) {
-        this.log(`Bruker koordinatoren ${coordinator} av ${found.length} oppdagede høyttalere`);
+        this.log(`Using coordinator ${coordinator} of ${found.length} discovered speakers`);
         return coordinator;
       }
     } catch (error) {
-      // Ikke verdt å avbryte for: den oppdagede adressen svarer på alarmene
-      // like fullt, og et dårligere valg er bedre enn ingen app.
-      this.error('Kunne ikke lese topologien — bruker oppdaget adresse', error);
+      // Not worth aborting over: the discovered address answers for the alarms all the
+      // same, and a worse choice is better than no app.
+      this.error('Could not read the topology, using the discovered address', error);
     }
 
-    this.log(`Bruker ${first} av ${found.length} oppdagede høyttalere`);
+    this.log(`Using ${first} of ${found.length} discovered speakers`);
     return first;
   }
 
-  // Adressen som er i bruk nå, eller null. Utløser bevisst ingen oppdagelse:
-  // den som spør vil vite om vi allerede har en, ikke vente på et søk.
+  // The address in use right now, or null. Deliberately triggers no discovery: the
+  // caller wants to know whether we already have one, not wait for a search.
   currentHost() {
     return this._host;
   }
 
-  // Kalles både når brukeren endrer adressen og når høyttaleren har sluttet å
-  // svare. Begge tilfellene krever det samme: glem alt som hørte til den gamle
-  // adressen, og la neste kall finne veien på nytt.
+  // Called both when the user changes the address and when the speaker has stopped
+  // answering. Both cases need the same thing: forget everything that belonged to
+  // the old address, and let the next call find its way again.
   resetClient() {
     this._client = null;
-    // Et pågående oppslag hører til den gamle adressen og skal ikke bli svaret
-    // på neste forespørsel.
+    // A lookup in progress belongs to the old address and must not become the answer
+    // to the next request.
     this._clientPromise = null;
     this._host = null;
-    // Nullstilles her også, ellers ville telleren stått over grensen og utløst
-    // en ny gjenoppdagelse ved hver eneste feil etterpå.
+    // Reset here too, otherwise the counter would stay above the limit and trigger a
+    // new rediscovery on every single failure afterwards.
     this._failures = 0;
-    // Topologien og favorittene hører til den gamle høyttaleren og kan være fra
-    // et annet anlegg hvis adressen ble endret.
+    // The topology and the favourites belong to the old speaker and may come from a
+    // different system if the address was changed.
     this._topologyXml = null;
     this._topologyAt = 0;
     this._sources = null;
     this._sourcesAt = 0;
-    this.log('Klienten bygges på nytt ved neste kall');
+    this.log('The client will be rebuilt on the next call');
   }
 
-  // Brukes av innstillingssiden og av paringen, slik at begge avviser en
-  // adresse på samme grunnlag.
+  // Used by both the settings page and pairing, so that both reject an address on
+  // the same grounds.
   async testSpeaker(host) {
     if (!isValidHost(host)) throw new Error(this.homey.__('error.badAddress'));
     const client = new SonosClient({ host: String(host).trim(), timeoutMs: 6000 });
@@ -185,13 +185,13 @@ class SonosAlarmApp extends Homey.App {
     this.stopPolling();
     const seconds = resolvePollSeconds(this.homey.settings);
     this._timer = this.homey.setInterval(
-      () => this.refresh().catch((error) => this.error('Polling feilet', error)),
+      () => this.refresh().catch((error) => this.error('Polling failed', error)),
       seconds * 1000,
     );
-    this.log(`Poller alarmlista hvert ${seconds}. sekund`);
-    // Første henting med en gang, ellers står enhetene uten verdier til første
-    // intervall har gått — opptil en time med den høyeste innstillingen.
-    this.refresh().catch((error) => this.error('Første henting feilet', error));
+    this.log(`Polling the alarm list every ${seconds} s`);
+    // First fetch right away, otherwise the devices have no values until the first
+    // interval has passed: up to an hour with the highest setting.
+    this.refresh().catch((error) => this.error('First fetch failed', error));
   }
 
   stopPolling() {
@@ -213,13 +213,13 @@ class SonosAlarmApp extends Homey.App {
     } catch (error) {
       this._failures += 1;
 
-      // Bare lesing gjenopptas slik. Skrivinger prøves aldri på nytt av seg
-      // selv: CreateAlarm og DestroyAlarm er ikke idempotente, og et svar som
-      // forsvant på veien betyr ikke at kallet ikke traff.
+      // Only reading is resumed this way. Writes are never retried automatically:
+      // CreateAlarm and DestroyAlarm are not idempotent, and a reply that was lost on
+      // the way does not mean the call did not arrive.
       if (this._failures >= FAILURES_BEFORE_REDISCOVERY && this._client) {
         this.error(
-          `${this._failures} hentinger på rad feilet mot ${this._host}`
-          + ' — finner høyttaleren på nytt ved neste forsøk',
+          `${this._failures} fetches in a row failed against ${this._host}`
+          + ', rediscovering the speaker on the next attempt',
         );
         this.resetClient();
       }
@@ -228,17 +228,17 @@ class SonosAlarmApp extends Homey.App {
     }
   }
 
-  // ---- endringer ----
+  // ---- changes ----
 
-  // Alle skriveveier går hit. UpdateAlarm overskriver samtlige felt, så den
-  // gjeldende alarmen må hentes først og endringene legges oppå — ellers
-  // nullstilles f.eks. lydkilden når man bare ville flytte tidspunktet.
+  // All write paths lead here. UpdateAlarm overwrites every field, so the current
+  // alarm must be fetched first and the changes laid on top. Otherwise e.g. the
+  // sound source is reset when you only wanted to move the time.
   async applyChange(alarmId, changes) {
     const client = await this.getClient();
 
-    // Hele les–slå sammen–skriv ligger inne i køen. Skjedde lesningen utenfor,
-    // kunne to samtidige kort begge lese den gamle alarmen og skrive hver sin
-    // fulle struktur oppå hverandre.
+    // The whole read-merge-write sits inside the queue. If the read happened outside
+    // it, two concurrent cards could both read the old alarm and each write its own
+    // full structure on top of the other.
     const { updated, alarms, seq } = await this._write(async () => {
       const current = await client.listAlarms();
       const existing = current.find((alarm) => alarm.id === String(alarmId));
@@ -250,19 +250,19 @@ class SonosAlarmApp extends Homey.App {
       return { updated: next, alarms: current, seq: this._seq };
     });
 
-    this.log(`Alarm ${alarmId} oppdatert`, changes);
+    this.log(`Alarm ${alarmId} updated`, changes);
 
-    // Nye verdier ut til enhetene med en gang, i stedet for å vente på neste
-    // polling — ellers spretter brytaren tilbake i appen.
+    // Push the new values to the devices at once instead of waiting for the next
+    // poll, otherwise the switch jumps back in the app.
     this._publish(alarms.map((a) => (a.id === updated.id ? updated : a)), seq);
     return updated;
   }
 
-  // Bare buzzer-alarmer kan lages fra bunnen. En musikkalarms ProgramMetaData
-  // inneholder en kontobundet tokenreferanse som ikke lar seg konstruere — den
-  // må kopieres fra en alarm eller favoritt som allerede finnes.
-  // Kildene er favorittene dine pluss den innebygde tonen. De bufres: lista
-  // endres bare når du stjernemerker noe i Sonos-appen.
+  // Only buzzer alarms can be made from scratch. A music alarm's ProgramMetaData
+  // contains an account-bound token reference that cannot be constructed: it has to
+  // be copied from an alarm or favourite that already exists.
+  // The sources are your favourites plus the built-in chime. They are cached: the
+  // list only changes when you star something in the Sonos app.
   async listSources({ maxAgeMs = 300000 } = {}) {
     const age = this._sourcesAt ? Date.now() - this._sourcesAt : Infinity;
     if (this._sources && age < maxAgeMs) return this._sources;
@@ -270,7 +270,7 @@ class SonosAlarmApp extends Homey.App {
     const client = await this.getClient();
     this._sources = await client.listSources(this.homey.i18n.getLanguage());
     this._sourcesAt = Date.now();
-    this.log(`${this._sources.length} alarmkilde(r) tilgjengelig`);
+    this.log(`${this._sources.length} alarm source(s) available`);
     return this._sources;
   }
 
@@ -280,8 +280,8 @@ class SonosAlarmApp extends Homey.App {
   }) {
     const client = await this.getClient();
 
-    // En musikk- eller radiokilde kan ikke konstrueres, men favoritten bærer
-    // med seg både URI og metadata — vi kopierer dem ordrett.
+    // A music or radio source cannot be constructed, but the favourite carries both
+    // URI and metadata, and we copy them verbatim.
     const source = findSource(await this.listSources(), sourceId);
     if (!source) throw new Error(`${this.homey.__('error.unknownSource')} ${sourceId}`);
 
@@ -293,58 +293,58 @@ class SonosAlarmApp extends Homey.App {
       roomUUID,
       programURI: source.uri,
       programMetaData: source.metadata,
-      // Radio er en sammenhengende strøm; SHUFFLE gir ingen mening der, og en
-      // spilleliste vil man som regel ha i tilfeldig rekkefølge.
+      // Radio is a continuous stream where SHUFFLE makes no sense, and a playlist is
+      // usually wanted in random order.
       playMode: source.uri === BUZZER_URI || source.radio ? 'NORMAL' : 'SHUFFLE',
       volume,
       includeLinkedZones: false,
     }));
 
     this.log(
-      `Alarm ${created.id} opprettet ${created.startTime} (${created.recurrence})`
-      + ` — kilde: ${source.title}`,
+      `Alarm ${created.id} created ${created.startTime} (${created.recurrence})`
+      + `, source: ${source.title}`,
     );
-    await this.refresh().catch((error) => this.error('Henting etter opprettelse feilet', error));
+    await this.refresh().catch((error) => this.error('Fetch after creation failed', error));
     return created;
   }
 
-  // Gjelder ALLE alarmer i husholdningen, også de som ikke er lagt til som
-  // enheter i Homey — det er hele poenget med kortet.
+  // Applies to ALL alarms in the household, including those not added as devices in
+  // Homey: that is the whole point of the card.
   async setAllEnabled(enabled) {
     const client = await this.getClient();
     const alarms = await client.listAlarms();
     const targets = alarms.filter((alarm) => alarm.enabled !== enabled);
 
     if (targets.length === 0) {
-      this.log(`Alle ${alarms.length} alarm(er) er allerede ${enabled ? 'på' : 'av'}`);
+      this.log(`All ${alarms.length} alarm(s) are already ${enabled ? 'on' : 'off'}`);
       return { changed: 0, total: alarms.length };
     }
 
     const failed = [];
-    // Bevisst i sekvens, ikke parallelt: hver UpdateAlarm skriver til samme
-    // husholdningsliste, og samtidige skriv gir sporadiske 402-er.
+    // Deliberately in sequence, not in parallel: every UpdateAlarm writes to the same
+    // household list, and concurrent writes give sporadic 402s.
     for (const alarm of targets) {
       try {
         await this._write(() => client.updateAlarm({ ...alarm, enabled }));
       } catch (error) {
         failed.push(alarm.id);
-        this.error(`Kunne ikke sette alarm ${alarm.id}`, error);
+        this.error(`Could not set alarm ${alarm.id}`, error);
       }
     }
 
-    await this.refresh().catch((error) => this.error('Henting etter endring feilet', error));
+    await this.refresh().catch((error) => this.error('Fetch after change failed', error));
 
     if (failed.length > 0) {
-      // Teksten havner rett i flow-kortets feilmelding i Homey-appen, så den må
-      // gjennom oversettelsen. Antallet sier hvor mye som faktisk gikk gjennom
-      // — «feilet» alene ville skjult at de fleste ble endret.
+      // The text goes straight into the Flow card's error message in the Homey app, so
+      // it has to go through translation. The count says how much actually went
+      // through: "failed" alone would hide that most were changed.
       throw new Error(
         `${this.homey.__('error.partial')} ${failed.join(', ')}`
         + ` (${targets.length - failed.length}/${targets.length})`,
       );
     }
 
-    this.log(`${targets.length} alarm(er) slått ${enabled ? 'på' : 'av'}`);
+    this.log(`${targets.length} alarm(s) turned ${enabled ? 'on' : 'off'}`);
     return { changed: targets.length, total: alarms.length };
   }
 
@@ -353,10 +353,10 @@ class SonosAlarmApp extends Homey.App {
     return client.listRooms();
   }
 
-  // Kildene ferdig merket for et grensesnitt. Ligger her og ikke i api.js
-  // fordi appen har en `homey` med i18n; objektet et API-kall får inn er ikke
-  // det samme, og et oppslag der ga en tom liste i innstillingssiden mens
-  // reparasjonsvisningen — som går via driveren — virket.
+  // The sources, ready-labelled for a user interface. Lives here and not in api.js
+  // because the app has a `homey` with i18n; the object an API call receives is not
+  // the same one, and a lookup there gave an empty list on the settings page while
+  // the repair view, which goes through the driver, worked.
   async listSourcesForUi() {
     const sources = await this.listSources();
     const language = this.homey.i18n.getLanguage();
@@ -372,16 +372,16 @@ class SonosAlarmApp extends Homey.App {
   async deleteAlarm(id) {
     const client = await this.getClient();
     await this._write(() => client.destroyAlarm(id));
-    this.log(`Alarm ${id} slettet`);
-    // Enheten som pekte hit blir utilgjengelig ved neste runde, ikke slettet.
-    // Å fjerne brukerens Homey-enhet automatisk ville tatt med seg flowene den
-    // er brukt i, uten at brukeren ba om det.
-    await this.refresh().catch((error) => this.error('Henting etter sletting feilet', error));
+    this.log(`Alarm ${id} deleted`);
+    // The device that pointed here becomes unavailable on the next round, not
+    // deleted. Removing the user's Homey device automatically would take with it the
+    // Flows it is used in, without the user asking for that.
+    await this.refresh().catch((error) => this.error('Fetch after deletion failed', error));
   }
 
-  // Alt innstillingssiden trenger i ett kall: alarmene, rommene deres, og
-  // hvilket rom hver alarm hører til. Tre separate kall ville gitt siden tre
-  // ulike øyeblikksbilder å sy sammen.
+  // Everything the settings page needs in one call: the alarms, their rooms, and
+  // which room each alarm belongs to. Three separate calls would give the page
+  // three different snapshots to stitch together.
   async overview() {
     const client = await this.getClient();
     const [alarms, topology] = await Promise.all([
@@ -404,19 +404,19 @@ class SonosAlarmApp extends Homey.App {
         recurrenceLabel: describeRecurrence(alarm.recurrence, language),
         roomUUID: alarm.roomUUID,
         roomName: roomName(topology, alarm.roomUUID),
-        // URI-en er kildens id i lista, så skjemaet kan forhåndsvelge riktig
-        // lyd når en alarm åpnes for endring.
+        // The URI is the source's id in the list, so the form can preselect the right
+        // sound when an alarm is opened for editing.
         sourceId: alarm.programURI,
-        // Gruppering skjer på koordinatoren, ikke på RoomUUID: to alarmer i
-        // samme rom kan peke på hver sin høyttaler i gruppen.
+        // Grouping is on the coordinator, not on RoomUUID: two alarms in the same room
+        // can point to different speakers in the group.
         groupUUID: coordinatorFor(topology, alarm.roomUUID),
         music: alarm.programURI !== BUZZER_URI,
       })),
     };
   }
 
-  // Topologien bufres: den endres bare når du flytter høyttalere eller bygger
-  // om et rom, men rom-enhetene trenger den ved hver polling.
+  // The topology is cached: it only changes when you move speakers or reconfigure a
+  // room, but the room devices need it on every poll.
   async getTopology({ maxAgeMs = 300000 } = {}) {
     const age = this._topologyAt ? Date.now() - this._topologyAt : Infinity;
     if (this._topologyXml && age < maxAgeMs) return this._topologyXml;
@@ -427,26 +427,26 @@ class SonosAlarmApp extends Homey.App {
     return this._topologyXml;
   }
 
-  // Hvilken høyttaler en UUID hører til. Rom-enhetene bruker den for å samle
-  // sine egne alarmer, siden en alarm gjerne peker på en satellitt.
+  // Which speaker a UUID belongs to. The room devices use it to gather their own
+  // alarms, since an alarm often points to a satellite.
   //
-  // Tidligere gikk dette via koordinatoren. Det brast så snart to rom ble
-  // gruppert i Sonos-appen: da fikk de én felles koordinator, det ene rommet
-  // overtok det andres alarmer, og «slett alarmene i dette rommet» slettet
-  // naboens også.
+  // This used to go through the coordinator. That broke as soon as two rooms were
+  // grouped in the Sonos app: they then got one shared coordinator, one room took
+  // over the other's alarms, and "delete the alarms in this room" deleted the
+  // neighbour's too.
   async roomResolver() {
     const xml = await this.getTopology();
     return (uuid) => ownerOf(xml, uuid);
   }
 
-  // Om topologien kjenner rommet i det hele tatt. Skiller «rommet er borte fra
-  // svaret akkurat nå» fra «rommet har ingen alarmer».
+  // Whether the topology knows the room at all. Separates "the room is missing from
+  // the reply right now" from "the room has no alarms".
   async knowsRoom(uuid) {
     return knowsRoom(await this.getTopology(), uuid);
   }
 
-  // Alarmene i ett rom. Tilhørighet avgjøres av hvilken høyttaler UUID-en hører
-  // til, ikke av likhet — en alarm peker gjerne på en satellitt.
+  // The alarms in one room. Membership is decided by which speaker the UUID belongs
+  // to, not by equality: an alarm often points to a satellite.
   async alarmsInRoom(roomUUID) {
     const client = await this.getClient();
     const resolve = await this.roomResolver();
@@ -454,45 +454,45 @@ class SonosAlarmApp extends Homey.App {
     return alarms.filter((alarm) => resolve(alarm.roomUUID) === roomUUID);
   }
 
-  // Sletting kan ikke angres — Sonos har ingen papirkurv. Antallet logges og
-  // returneres slik at en flow i det minste etterlater et spor av hva som forsvant.
+  // Deletion cannot be undone: Sonos has no recycle bin. The count is logged and
+  // returned so that a Flow at least leaves a trace of what disappeared.
   async deleteAlarms(alarms, what) {
     const client = await this.getClient();
     const failed = [];
 
-    // Sekvensielt: samtidige skriv mot samme husholdningsliste gir sporadiske 402-er.
+    // Sequential: concurrent writes to the same household list give sporadic 402s.
     for (const alarm of alarms) {
       try {
         await this._write(() => client.destroyAlarm(alarm.id));
-        this.log(`Alarm ${alarm.id} (${alarm.startTime}) slettet`);
+        this.log(`Alarm ${alarm.id} (${alarm.startTime}) deleted`);
       } catch (error) {
         failed.push(alarm.id);
-        this.error(`Kunne ikke slette alarm ${alarm.id}`, error);
+        this.error(`Could not delete alarm ${alarm.id}`, error);
       }
     }
 
-    await this.refresh().catch((error) => this.error('Henting etter sletting feilet', error));
+    await this.refresh().catch((error) => this.error('Fetch after deletion failed', error));
 
     if (failed.length > 0) {
-      // `what` blir stående i loggen, ikke i feilmeldingen: den er et internt
-      // navn på omfanget og finnes ikke oversatt.
+      // `what` stays in the log, not in the error message: it is an internal name for
+      // the scope and has no translation.
       throw new Error(
         `${this.homey.__('error.partialDelete')} ${failed.join(', ')}`
         + ` (${alarms.length - failed.length}/${alarms.length})`,
       );
     }
 
-    this.log(`${alarms.length} alarm(er) slettet fra ${what}`);
+    this.log(`${alarms.length} alarm(s) deleted from ${what}`);
     return alarms.length;
   }
 
   async deleteAlarmsInRoom(coordinatorUUID, roomLabel) {
-    return this.deleteAlarms(await this.alarmsInRoom(coordinatorUUID), roomLabel || 'rommet');
+    return this.deleteAlarms(await this.alarmsInRoom(coordinatorUUID), roomLabel || 'the room');
   }
 
   async deleteAllAlarms() {
     const client = await this.getClient();
-    return this.deleteAlarms(await client.listAlarms(), 'hele husholdningen');
+    return this.deleteAlarms(await client.listAlarms(), 'the whole household');
   }
 
   async setRoomEnabled(roomUUID, enabled) {
@@ -502,20 +502,20 @@ class SonosAlarmApp extends Homey.App {
     const mine = alarms.filter((alarm) => resolve(alarm.roomUUID) === roomUUID);
     const targets = mine.filter((alarm) => alarm.enabled !== enabled);
 
-    // Samme mønster som setAllEnabled. Uten det stanset løkka på den første
-    // feilen: resten av rommet ble aldri forsøkt, hentingen under ble hoppet
-    // over, og enheten sto igjen med verdier som ikke stemte med høyttaleren.
+    // Same pattern as setAllEnabled. Without it the loop stopped at the first error:
+    // the rest of the room was never attempted, the fetch below was skipped, and the
+    // device was left with values that did not match the speaker.
     const failed = [];
     for (const alarm of targets) {
       try {
         await this._write(() => client.updateAlarm({ ...alarm, enabled }));
       } catch (error) {
         failed.push(alarm.id);
-        this.error(`Kunne ikke sette alarm ${alarm.id}`, error);
+        this.error(`Could not set alarm ${alarm.id}`, error);
       }
     }
 
-    await this.refresh().catch((error) => this.error('Henting etter romendring feilet', error));
+    await this.refresh().catch((error) => this.error('Fetch after room change failed', error));
 
     if (failed.length > 0) {
       throw new Error(
@@ -560,9 +560,9 @@ class SonosAlarmApp extends Homey.App {
         return device.setRecurrence(recurrence);
       });
 
-    // Opprettelse er app-omfattende og har derfor ingen device-parameter: det
-    // finnes ingen Homey-enhet ennå når kortet kjører. Alarmen dukker opp som
-    // enhet neste gang du parer.
+    // Creation is app-wide and therefore has no device argument: there is no Homey
+    // device yet when the card runs. The alarm shows up as a device the next time you
+    // pair.
     const create = this.homey.flow.getActionCard('sonos_alarm_create');
 
     create.registerArgumentAutocompleteListener('room', async (query) => {
@@ -584,9 +584,9 @@ class SonosAlarmApp extends Homey.App {
         }));
     });
 
-    // Ingen tokens ut: et handlingskort som leverer tokens er låst til Advanced
-    // Flow, og kortet skal kunne brukes i en vanlig flow også. ID-en logges i
-    // stedet, så den finnes hvis noe skal spores.
+    // No tokens out: an action card that returns tokens is locked to Advanced Flow,
+    // and the card must be usable in a standard Flow too. The ID is logged instead,
+    // so it can be found if something needs tracing.
     create.registerRunListener(async ({ room, time, recurrence, volume, source }) => {
       await this.createAlarm({
         roomUUID: room.id,
@@ -594,8 +594,8 @@ class SonosAlarmApp extends Homey.App {
         recurrence,
         volume: Number(volume),
         enabled: true,
-        // Kilde er valgfri i kortet: uten valg blir det den innebygde tonen,
-        // som er det folk forventer av «alarm».
+        // The source is optional in the card: with none chosen it is the built-in chime,
+        // which is what people expect from "alarm".
         sourceId: source ? source.id : 'buzzer',
       });
     });
@@ -608,9 +608,9 @@ class SonosAlarmApp extends Homey.App {
       .getActionCard('sonos_alarm_disable_all')
       .registerRunListener(() => this.setAllEnabled(false));
 
-    // Rom-kortene deler samme autocomplete. Verdien som lagres i flowen er
-    // koordinatorens UUID, ikke navnet: navn kan endres i Sonos-appen, og en
-    // flow som pekte på «Soverom» ville da stilnet uten å feile.
+    // The room cards share the same autocomplete. The value stored in the Flow is the
+    // coordinator's UUID, not the name: names can change in the Sonos app, and a Flow
+    // pointing to "Soverom" would then go quiet without failing.
     const roomAutocomplete = async (query) => {
       const rooms = await this.listRooms();
       return rooms
@@ -618,10 +618,10 @@ class SonosAlarmApp extends Homey.App {
         .map((room) => ({ name: room.name, id: room.uuid }));
     };
 
-    // Rom-kortene peker på en Sonos-rom-enhet, ikke på et navn fra en liste.
-    // Det gir dem driverens ikon — flow-kort uten enhet arver appikonet, og
-    // `icon` per kort ignoreres — og det er dessuten enheten brukeren allerede
-    // har lagt til. Enhetens data-id ER romets koordinator-UUID.
+    // The room cards point to a Sonos room device, not to a name from a list. That
+    // gives them the driver's icon (Flow cards without a device inherit the app icon,
+    // and a per-card `icon` is ignored), and it is also the device the user has
+    // already added. The device's data id IS the room's coordinator UUID.
     const roomOf = (device) => String(device.getData().id);
 
     const roomCards = [

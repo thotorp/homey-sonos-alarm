@@ -1,12 +1,12 @@
 'use strict';
 
-// Fanget fra Thomas' eget anlegg 2026-08-16. Ekte svar er verdt mer enn
-// håndlagde: de fanget opp både at StartTime kommer ut mens StartLocalTime går
-// inn, og at ZoneGroupMember slutter å være selvlukkende når høyttaleren har
-// satellitter — en form den første, hjemmesnekrede fixturen ikke hadde.
+// Captured from the owner's own system 2026-08-16. Real replies are worth more
+// than hand-made ones: they caught both that StartTime comes out while
+// StartLocalTime goes in, and that ZoneGroupMember stops being self-closing when
+// the speaker has satellites, a form the first, homemade fixture did not have.
 
-// Lokal, med vilje uavhengig av lib/soap.js: fixturen skal ikke arve en feil
-// fra modulen den brukes til å teste.
+// Local, deliberately independent of lib/soap.js: the fixture must not inherit a
+// bug from the module it is used to test.
 function escape(xml) {
   return xml
     .replace(/&/g, '&amp;')
@@ -29,9 +29,9 @@ const ALARMS_RAW = '<Alarms>'
   + '<Alarm ID="575" StartTime="08:00:00" Duration="02:00:00" Recurrence="DAILY"'
   + ' Enabled="0" RoomUUID="RINCON_7828CA8108D001400" ProgramURI="x-rincon-buzzer:0"'
   + ' ProgramMetaData="" PlayMode="SHUFFLE" Volume="50" IncludeLinkedZones="0"/>'
-  // Beholder-formen, fanget fra anlegget 2026-08-16. Alarmer laget i Sonos-appen
-  // på nyere firmware ser slik ut; alarmer laget over UPnP er selvlukkende.
-  // Denne formen forsvant tidligere sporløst ut av parsingen.
+  // The container form, captured from the system 2026-08-16. Alarms made in the
+  // Sonos app on newer firmware look like this; alarms made over UPnP are
+  // self-closing. This form used to vanish from the parsing without a trace.
   + '<Alarm ID="2587" StartTime="07:00:00" Duration="02:00:00" Recurrence="DAILY"'
   + ' Enabled="1" RoomUUID="RINCON_48A6B8BB557B01400" ProgramURI="x-rincon-buzzer:0"'
   + ' ProgramMetaData="" PlayMode="NORMAL" Volume="20" IncludeLinkedZones="0">'
@@ -43,10 +43,10 @@ const LIST_ALARMS_RESPONSE = envelope('ListAlarms', 'AlarmClock:1',
   `<CurrentAlarmList>${escape(ALARMS_RAW)}</CurrentAlarmList>`
   + '<CurrentAlarmListVersion>RINCON_7828CA8108D001400:87</CurrentAlarmListVersion>');
 
-// Tre former, alle hentet fra det virkelige anlegget:
-//   Soverom — koordinator som BEHOLDER, med satellitter (surround + sub)
-//   Bad     — stereopar: to ZoneGroupMember, den andre Invisible="1"
-//   Stue    — enslig høyttaler, selvlukkende tagg
+// Three forms, all taken from the real system:
+//   Soverom: coordinator as a CONTAINER, with satellites (surround + sub)
+//   Bad:     stereo pair: two ZoneGroupMember, the second Invisible="1"
+//   Stue:    single speaker, self-closing tag
 const TOPOLOGY_RAW = '<ZoneGroupState><ZoneGroups>'
   + '<ZoneGroup Coordinator="RINCON_48A6B8BB557B01400" ID="RINCON_48A6B8BB557B01400:1541184742">'
   + '<ZoneGroupMember UUID="RINCON_48A6B8BB557B01400"'
@@ -71,14 +71,14 @@ const TOPOLOGY_RAW = '<ZoneGroupState><ZoneGroups>'
 const ZONE_GROUP_STATE = envelope('GetZoneGroupState', 'ZoneGroupTopology:1',
   `<ZoneGroupState>${escape(TOPOLOGY_RAW)}</ZoneGroupState>`);
 
-// Favoritter fra anlegget 2026-08-16. Escapingen er i to lag, akkurat som i
-// virkeligheten: DIDL-en er escapet inni <Result>, og r:resMD er escapet igjen
-// inni DIDL-en. Blir bare ett lag dekodet, får alarmen ubrukelig metadata.
+// Favourites from the system 2026-08-16. The escaping is in two layers, just as
+// in reality: the DIDL is escaped inside <Result>, and r:resMD is escaped again
+// inside the DIDL. Decode only one layer and the alarm gets unusable metadata.
 const FAVORITES_DIDL = '<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/"'
   + ' xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/"'
   + ' xmlns:r="urn:schemas-rinconnetworks-com:metadata-1-0/"'
   + ' xmlns="urn:schemas-upnp-org:metadata-1-0/DIDL-Lite/">'
-  // Radiostasjon — den enkle typen, tjenestebundet men ikke personlig.
+  // Radio station: the simple kind, service-bound but not personal.
   + '<item id="FV:2/13" parentID="FV:2" restricted="false">'
   + '<dc:title>NRK mP3</dc:title>'
   + '<upnp:class>object.itemobject.item.sonos-favorite</upnp:class>'
@@ -91,7 +91,7 @@ const FAVORITES_DIDL = '<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/"'
   + '&lt;upnp:class&gt;object.item.audioItem.audioBroadcast&lt;/upnp:class&gt;'
   + '&lt;desc id=&quot;cdudn&quot;&gt;SA_RINCON68615_X_#Svc68615-65d10f6a-Token&lt;/desc&gt;'
   + '&lt;/item&gt;&lt;/DIDL-Lite&gt;</r:resMD></item>'
-  // Spotify-spilleliste — kontobundet.
+  // Spotify playlist: account-bound.
   + '<item id="FV:2/20" parentID="FV:2" restricted="false">'
   + '<dc:title>Starred</dc:title>'
   + '<upnp:class>object.itemobject.item.sonos-favorite</upnp:class>'
@@ -100,7 +100,7 @@ const FAVORITES_DIDL = '<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/"'
   + '?sid=12&amp;flags=10348&amp;sn=7</res>'
   + '<r:resMD>&lt;DIDL-Lite&gt;&lt;item&gt;&lt;dc:title&gt;Starred&lt;/dc:title&gt;'
   + '&lt;/item&gt;&lt;/DIDL-Lite&gt;</r:resMD></item>'
-  // Beholder i Sonos' egen radiomeny: ingen <res>, kan ikke brukes som alarm.
+  // Container in Sonos' own radio menu: no <res>, cannot be used as an alarm.
   + '<item id="FV:2/1" parentID="FV:2" restricted="false">'
   + '<dc:title>Populært nå</dc:title>'
   + '<upnp:class>object.itemobject.item.sonos-favorite</upnp:class></item>'
@@ -111,8 +111,8 @@ const BROWSE_FAVORITES_RESPONSE = envelope('Browse', 'ContentDirectory:1',
   + '<NumberReturned>3</NumberReturned><TotalMatches>3</TotalMatches>'
   + '<UpdateID>25</UpdateID>');
 
-// Sonos-spillelister, fra SQ: på anlegget 2026-08-16. De kommer som
-// <container>, ikke <item>, og har ingen r:resMD — metadataen må bygges.
+// Sonos playlists, from SQ: on the system 2026-08-16. They come as <container>,
+// not <item>, and have no r:resMD: the metadata has to be built.
 const PLAYLISTS_DIDL = '<DIDL-Lite xmlns:dc="http://purl.org/dc/elements/1.1/"'
   + ' xmlns:upnp="urn:schemas-upnp-org:metadata-1-0/upnp/"'
   + ' xmlns:r="urn:schemas-rinconnetworks-com:metadata-1-0/"'

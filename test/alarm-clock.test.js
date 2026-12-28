@@ -9,60 +9,60 @@ const {
 } = require('../lib/alarm-clock');
 const { LIST_ALARMS_RESPONSE } = require('./fixtures');
 
-test('parser alle alarmene fra et ekte ListAlarms-svar', () => {
+test('parses all the alarms from a real ListAlarms reply', () => {
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.strictEqual(alarms.length, 3);
   assert.deepStrictEqual(alarms.map((a) => a.id), ['485', '575', '2587']);
 });
 
-test('mister ikke alarmer som er beholdere med et Content-barn', () => {
-  // Alarmer laget i Sonos-appen skrives som <Alarm …><Content …/></Alarm>,
-  // ikke selvlukkende. De forsvant stille, og det var brukerens EGNE alarmer
-  // som ble borte mens de appen selv hadde laget kom med.
+test('does not lose alarms that are containers with a Content child', () => {
+  // Alarms made in the Sonos app are written as <Alarm …><Content …/></Alarm>,
+  // not self-closing. They disappeared silently, and it was the user's OWN alarms
+  // that went missing while the ones the app had made itself came through.
   const container = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '2587');
-  assert.ok(container, 'alarm 2587 skal være med');
+  assert.ok(container, 'alarm 2587 should be included');
   assert.strictEqual(container.startTime, '07:00:00');
   assert.strictEqual(container.enabled, true);
   assert.strictEqual(container.volume, 20);
 });
 
-test('teller like mange alarmer som det finnes Alarm-elementer', () => {
-  // Vaktposten mot hele feilklassen: spriker disse to, dropper parseren noe.
+test('counts as many alarms as there are Alarm elements', () => {
+  // The guard against the whole class of bug: if these two differ, the parser drops something.
   const raw = (LIST_ALARMS_RESPONSE.match(/&lt;Alarm\b/g) || []).length;
   assert.strictEqual(parseAlarms(LIST_ALARMS_RESPONSE).length, raw);
 });
 
-test('leser StartTime ut selv om feltet heter StartLocalTime inn', () => {
+test('reads StartTime out even though the field is called StartLocalTime in', () => {
   const [first] = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.strictEqual(first.startTime, '10:00:00');
 });
 
-test('tolker Enabled og IncludeLinkedZones som boolske', () => {
+test('interprets Enabled and IncludeLinkedZones as booleans', () => {
   const [first] = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.strictEqual(first.enabled, false);
   assert.strictEqual(first.includeLinkedZones, false);
 });
 
-test('dekoder ampersand i Spotify-URI-en riktig', () => {
+test('decodes the ampersand in the Spotify URI correctly', () => {
   const [first] = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.ok(first.programURI.includes('&flags=10860'));
   assert.ok(!first.programURI.includes('&amp;'));
 });
 
-test('buzzer-alarmen har tom metadata', () => {
+test('the buzzer alarm has empty metadata', () => {
   const buzzer = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '575');
   assert.strictEqual(buzzer.programURI, BUZZER_URI);
   assert.strictEqual(buzzer.programMetaData, '');
 });
 
-test('normaliserer tidspunkter til HH:MM:SS', () => {
+test('normalises times to HH:MM:SS', () => {
   assert.strictEqual(normalizeTime('7:30'), '07:30:00');
   assert.strictEqual(normalizeTime('07:30'), '07:30:00');
   assert.strictEqual(normalizeTime('23:59:59'), '23:59:59');
 });
 
-test('godtar tid uten kolon', () => {
-  // Feltet fylles ut for hånd; å kreve kolon er unødvendig tyranni.
+test('accepts a time without a colon', () => {
+  // The field is filled in by hand; demanding a colon is needless tyranny.
   assert.strictEqual(normalizeTime('0700'), '07:00:00');
   assert.strictEqual(normalizeTime('700'), '07:00:00');
   assert.strictEqual(normalizeTime('0730'), '07:30:00');
@@ -70,96 +70,96 @@ test('godtar tid uten kolon', () => {
   assert.strictEqual(normalizeTime('2359'), '23:59:00');
 });
 
-test('to siffer eller færre er timer, ikke minutter', () => {
-  // «7» skal bli sju om morgenen, ikke sju minutter over midnatt.
+test('two digits or fewer are hours, not minutes', () => {
+  // "7" must be seven in the morning, not seven minutes past midnight.
   assert.strictEqual(normalizeTime('7'), '07:00:00');
   assert.strictEqual(normalizeTime('07'), '07:00:00');
   assert.strictEqual(normalizeTime('23'), '23:00:00');
 });
 
-test('godtar punktum, bindestrek og mellomrom som skilletegn', () => {
+test('accepts period, hyphen and space as separators', () => {
   assert.strictEqual(normalizeTime('07.30'), '07:30:00');
   assert.strictEqual(normalizeTime('7.5'), '07:05:00');
   assert.strictEqual(normalizeTime('07-30'), '07:30:00');
   assert.strictEqual(normalizeTime('07 30'), '07:30:00');
   assert.strictEqual(normalizeTime('  07:30  '), '07:30:00');
-  // Dobbelttastet kolon leses entydig som 07:30 — ingen grunn til å avvise
-  // en åpenbar slurvefeil når meningen er utvetydig.
+  // A double-typed colon reads unambiguously as 07:30: no reason to reject an
+  // obvious slip when the meaning is clear.
   assert.strictEqual(normalizeTime('07::30'), '07:30:00');
 });
 
-test('sekunder tas med når de er der', () => {
+test('seconds are kept when present', () => {
   assert.strictEqual(normalizeTime('073045'), '07:30:45');
   assert.strictEqual(normalizeTime('73045'), '07:30:45');
   assert.strictEqual(normalizeTime('07:30:45'), '07:30:45');
 });
 
-test('avviser ugyldige tidspunkter', () => {
+test('rejects invalid times', () => {
   const bad = [
     '24:00', '12:60', 'sju', '', null, undefined,
-    '2400', '0760', '9999', // gyldig form, umulig klokkeslett
+    '2400', '0760', '9999', // valid form, impossible time of day
     '1234567', '07:30:45:12', 'kl 7', '7:3o',
   ];
   for (const value of bad) {
-    assert.strictEqual(normalizeTime(value), null, `skulle avvist ${JSON.stringify(value)}`);
+    assert.strictEqual(normalizeTime(value), null, `should have rejected ${JSON.stringify(value)}`);
   }
 });
 
-test('klemmer volum inn i 0–100', () => {
+test('clamps volume into 0–100', () => {
   assert.strictEqual(clampVolume(-5), 0);
   assert.strictEqual(clampVolume(150), 100);
   assert.strictEqual(clampVolume('51'), 51);
   assert.strictEqual(clampVolume('tull'), 0);
 });
 
-test('argumentnavn har ikke Desired-prefiks', () => {
-  // Dette er feilen som ga UPnP 402 under utprøvingen. Testen finnes for at
-  // den ikke skal kunne snike seg inn igjen.
+test('argument names have no Desired prefix', () => {
+  // This is the bug that gave UPnP 402 during the trials. The test exists so that
+  // it cannot sneak back in.
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
   const names = alarmToArgs(alarm).map(([name]) => name);
   assert.deepStrictEqual(names, ALARM_FIELDS);
   assert.ok(names.every((name) => !name.startsWith('Desired')));
 });
 
-test('CreateAlarm sender ikke ID', () => {
+test('CreateAlarm does not send ID', () => {
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
   const names = alarmToArgs(alarm, CREATE_FIELDS).map(([name]) => name);
   assert.ok(!names.includes('ID'));
   assert.strictEqual(names.length, ALARM_FIELDS.length - 1);
 });
 
-test('serialiserer boolske felt som 1 og 0', () => {
+test('serialises boolean fields as 1 and 0', () => {
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
   const args = new Map(alarmToArgs({ ...alarm, enabled: true }));
   assert.strictEqual(args.get('Enabled'), '1');
   assert.strictEqual(args.get('IncludeLinkedZones'), '0');
 });
 
-test('validering avviser manglende rom', () => {
+test('validation rejects a missing room', () => {
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
-  // Meldingene i lib/ er engelske: modulen har ingen tilgang til homey.__(),
-  // og engelsk er obligatorisk i App Store.
+  // The messages in lib/ are English: the module has no access to homey.__(), and
+  // English is mandatory in the App Store.
   assert.throws(() => validateAlarm({ ...alarm, roomUUID: '' }), /no room/i);
 });
 
-test('merge beholder felt som ikke endres', () => {
+test('merge keeps fields that are not changed', () => {
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
   const merged = mergeAlarm(alarm, { startTime: '6:15' });
   assert.strictEqual(merged.startTime, '06:15:00');
-  // Nettopp dette er poenget med merge: UpdateAlarm overskriver alt, så
-  // lydkilden må overleve en ren tidsendring.
+  // This is exactly the point of merge: UpdateAlarm overwrites everything, so the
+  // sound source must survive a pure time change.
   assert.strictEqual(merged.programURI, alarm.programURI);
   assert.strictEqual(merged.volume, alarm.volume);
 });
 
-test('merge validerer resultatet, ikke bare endringen', () => {
+test('merge validates the result, not just the change', () => {
   const [alarm] = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.throws(() => mergeAlarm(alarm, { recurrence: 'SOMETIMES' }), /recurrence/i);
 });
 
-test('normalisering skriver tiden om, ikke bare godkjenner den', () => {
-  // Dette er feilen som ga UPnP 402 på CreateAlarm: validateAlarm bekreftet at
-  // «09:15» KUNNE normaliseres, men verdien gikk urørt på tråden.
+test('normalisation rewrites the time, it does not just approve it', () => {
+  // This is the bug that gave UPnP 402 on CreateAlarm: validateAlarm confirmed that
+  // "09:15" COULD be normalised, but the value went on the wire untouched.
   const normalized = normalizeAlarm({
     startTime: '9:15',
     duration: '1:00',
@@ -174,7 +174,7 @@ test('normalisering skriver tiden om, ikke bare godkjenner den', () => {
   assert.strictEqual(normalized.volume, 100);
 });
 
-test('normalisering lar originalen være i fred', () => {
+test('normalisation leaves the original alone', () => {
   const original = {
     startTime: '9:15',
     duration: '1:00',
@@ -187,7 +187,7 @@ test('normalisering lar originalen være i fred', () => {
   assert.strictEqual(original.startTime, '9:15');
 });
 
-test('argumentene som sendes har alltid HH:MM:SS', () => {
+test('the arguments sent are always HH:MM:SS', () => {
   const args = new Map(alarmToArgs(normalizeAlarm({
     startTime: '7:05',
     duration: '2:00',
@@ -200,9 +200,9 @@ test('argumentene som sendes har alltid HH:MM:SS', () => {
   assert.strictEqual(args.get('Duration'), '02:00:00');
 });
 
-test('finner en alarm som allerede finnes, uansett volum og av/på', () => {
-  // «Bruk når du lagrer» står alltid på, så uten dette oppslaget ville hver
-  // volumjustering blitt en ny alarm i stedet for en endring av den gamle.
+test('finds an existing alarm, whatever the volume and on/off', () => {
+  // "Apply when saving" is always on, so without this lookup every volume
+  // adjustment would become a new alarm instead of a change to the old one.
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   const buzzer = alarms.find((alarm) => alarm.id === '575');
   const match = findEquivalentAlarm(alarms, {
@@ -213,10 +213,10 @@ test('finner en alarm som allerede finnes, uansett volum og av/på', () => {
   assert.strictEqual(match.id, buzzer.id);
 });
 
-test('bare tidspunktet skiller alarmer i samme rom', () => {
-  // Sonos tillater ikke to alarmer på samme starttid i samme rom — forsøk gir
-  // UPnP 801, uansett dager og lyd. Derfor teller verken gjentakelse eller
-  // kilde med: de er ting man ENDRER på alarmen som allerede står der.
+test('only the time separates alarms in the same room', () => {
+  // Sonos does not allow two alarms at the same start time in the same room: trying
+  // gives UPnP 801, whatever the days and sound. So neither recurrence nor source
+  // counts: they are things you CHANGE on the alarm already there.
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   const base = { startTime: '08:00', recurrence: 'DAILY', programURI: BUZZER_URI };
 
@@ -225,7 +225,7 @@ test('bare tidspunktet skiller alarmer i samme rom', () => {
   assert.strictEqual(findEquivalentAlarm(alarms, { ...base, startTime: '08:30' }, () => true), null);
 });
 
-test('en alarm i et annet rom teller ikke som den samme', () => {
+test('an alarm in another room does not count as the same one', () => {
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   const match = findEquivalentAlarm(alarms, {
     startTime: '08:00',
@@ -235,7 +235,7 @@ test('en alarm i et annet rom teller ikke som den samme', () => {
   assert.strictEqual(match, null);
 });
 
-test('tom liste gir tomt resultat i stedet for å kaste', () => {
+test('an empty list gives an empty result instead of throwing', () => {
   assert.deepStrictEqual(parseAlarms('<CurrentAlarmList></CurrentAlarmList>'), []);
   assert.deepStrictEqual(parseAlarms(''), []);
 });

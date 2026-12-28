@@ -9,8 +9,8 @@ const { SETTING_HOST, isValidHost } = require('../../lib/speaker-config');
 
 class AlarmDriver extends Homey.Driver {
   async onPair(session) {
-    // Adressen appen allerede bruker, uten å utløse et nytt søk. Sparer seks
-    // sekunder hver gang paringen åpnes med en høyttaler som alt er kjent.
+    // The address the app already uses, without triggering a new search. Saves six
+    // seconds every time pairing is opened with a speaker that is already known.
     session.setHandler('currentSpeaker', () => ({ host: this.homey.app.currentHost() }));
 
     session.setHandler('discover', async () => {
@@ -24,56 +24,55 @@ class AlarmDriver extends Homey.Driver {
     session.setHandler('saveHost', async ({ host }) => {
       if (!isValidHost(host)) throw new Error(this.homey.__('error.badAddress'));
 
-      // Adressen prøves FØR den lagres. Ble den lagret først, sto en død IP
-      // igjen i innstillingene selv om testen feilet — og en lagret adresse
-      // slår ut oppdagelsen, så appen kunne aldri finne høyttaleren igjen på
-      // egen hånd.
+      // The address is tried BEFORE it is saved. Saved first, a dead IP stayed in the
+      // settings even though the test failed, and a saved address overrides discovery,
+      // so the app could never find the speaker again on its own.
       const result = await this.homey.app.testSpeaker(host);
       await this.homey.settings.set(SETTING_HOST, String(host).trim());
       return result;
     });
 
-    // Logges i begge ender: et handler-kall som henger ser i visningen ut som
-    // «Laster …» i all evighet, uten en eneste linje noe sted.
+    // Logged at both ends: a handler call that hangs shows up in the view as
+    // "Loading …" forever, without a single line anywhere.
     session.setHandler('getSources', async () => {
       const sources = await this.homey.app.listSources();
-      // Bare det visningen trenger: metadata-blobbene er store og har ingenting
-      // i et nedtrekk å gjøre.
+      // Only what the view needs: the metadata blobs are big and have no business in a
+      // dropdown.
       const language = this.homey.i18n.getLanguage();
       return sources.map((source) => ({
         id: source.id,
         title: source.title,
-        // Ferdig oversatt merkelapp: visningen skal ikke måtte kjenne
-        // kategorinøklene eller hvilket språk som gjelder.
+        // Ready-translated label: the view should not have to know the category keys or
+        // which language applies.
         label: describeSource(source, language),
         radio: source.radio,
       }));
     });
 
     session.setHandler('getRooms', async () => {
-      this.log('getRooms: henter rom …');
+      this.log('getRooms: fetching rooms …');
       try {
         const rooms = await this.homey.app.listRooms();
-        this.log(`getRooms: ${rooms.length} rom`);
+        this.log(`getRooms: ${rooms.length} rooms`);
         return rooms;
       } catch (error) {
-        this.error('getRooms feilet', error);
-        // Kastes videre som ren tekst: en feil som ikke serialiseres blir borte
-        // på veien til visningen, og da henger kallet i stedet for å feile.
+        this.error('getRooms failed', error);
+        // Rethrown as plain text: an error that is not serialised gets lost on the way to
+        // the view, and then the call hangs instead of failing.
         throw new Error(error.message || this.homey.__('error.roomsFailed'));
       }
     });
 
-    // Lager alarmen i Sonos og gir tilbake enhetsbeskrivelsen, slik at
-    // visningen kan kalle Homey.createDevice og bli ferdig i én operasjon.
+    // Creates the alarm in Sonos and returns the device description, so that the view
+    // can call Homey.createDevice and finish in one operation.
     session.setHandler('createAlarm', async (input) => {
-      // Logges ved inngangen: uten dette er «trykket på knappen, ingenting
-      // skjedde» umulig å skille fra «kallet kom aldri fram».
-      this.log('createAlarm fra paring:', JSON.stringify(input));
+      // Logged on entry: without this, "pressed the button, nothing happened" cannot be
+      // told apart from "the call never arrived".
+      this.log('createAlarm from pairing:', JSON.stringify(input));
       const created = await this.homey.app.createAlarm(input);
       const client = await this.homey.app.getClient();
-      // Samme oppslag som i lista, så en nylaget alarm heter det samme som en
-      // som legges til senere.
+      // Same lookup as in the list, so a newly made alarm gets the same name as one
+      // added later.
       const room = roomName(await client.zoneGroupState(), created.roomUUID);
       return {
         name: this._describe(created, room),
@@ -82,16 +81,16 @@ class AlarmDriver extends Homey.Driver {
       };
     });
 
-    // MÅ registreres eksplisitt. Kommer man til list_devices-malen fra en egen
-    // visning, kaller den ikke onPairListDevices selv — den viser bare en tom
-    // liste, uten feil noe sted.
+    // MUST be registered explicitly. If you reach the list_devices template from a
+    // view of your own, it does not call onPairListDevices itself: it just shows an
+    // empty list, with no error anywhere.
     session.setHandler('list_devices', () => this.onPairListDevices());
   }
 
   async onPairListDevices() {
     const client = await this.homey.app.getClient();
-    // Hele topologien, ikke bare koordinatorene: alarmer peker ofte på en
-    // satellitt, og da finnes ikke UUID-en i romlista.
+    // The whole topology, not just the coordinators: alarms often point to a
+    // satellite, and then the UUID is not in the room list.
     const [alarms, topology] = await Promise.all([
       client.listAlarms(),
       client.zoneGroupState(),
@@ -100,14 +99,14 @@ class AlarmDriver extends Homey.Driver {
     const known = new Set(this.getDevices().map((device) => String(device.getData().id)));
     const fresh = alarms.filter((alarm) => !known.has(alarm.id));
 
-    this.log(`Fant ${alarms.length} alarm(er), ${fresh.length} ikke lagt til fra før`);
+    this.log(`Found ${alarms.length} alarm(s), ${fresh.length} not added before`);
 
     return fresh.map((alarm) => ({
       name: this._describe(alarm, roomName(topology, alarm.roomUUID)),
       data: {
-        // Alarm-ID-en er stabil i husholdningen og er det eneste Sonos gir oss
-        // som identitet. Slettes alarmen i Sonos-appen, blir Homey-enheten
-        // utilgjengelig i stedet for å peke på en fremmed alarm.
+        // The alarm ID is stable within the household and is the only thing Sonos gives
+        // us as identity. If the alarm is deleted in the Sonos app, the Homey device
+        // becomes unavailable instead of pointing to some other alarm.
         id: alarm.id,
       },
       store: {

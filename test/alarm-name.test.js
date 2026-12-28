@@ -13,29 +13,29 @@ const music = {
   id: '485', startTime: '10:00:00', recurrence: 'WEEKDAYS', programURI: 'x-rincon-cpcontainer:1006',
 };
 
-test('rommet kommer først, så tiden', () => {
-  // «Alarm 08:00 daglig» og «Musikkalarm 10:00» var umulige å skille når
-  // rommet manglet og halvparten av linjene begynte likt.
+test('the room comes first, then the time', () => {
+  // "Alarm 08:00 daily" and "Music alarm 10:00" were impossible to tell apart when
+  // the room was missing and half of the lines started the same way.
   assert.strictEqual(describeAlarm(buzzer, 'Soverom', 'no'), 'Soverom 08:00 (Daglig)');
 });
 
-test('musikkalarmer merkes som musikk', () => {
+test('music alarms are marked as music', () => {
   assert.strictEqual(describeAlarm(music, 'Soverom', 'no'), 'Soverom 10:00 (Ukedager, musikk)');
   assert.strictEqual(describeAlarm(music, 'Bedroom', 'en'), 'Bedroom 10:00 (Weekdays, music)');
 });
 
-test('to alarmer i ulike rom får ulike navn', () => {
+test('two alarms in different rooms get different names', () => {
   assert.notStrictEqual(
     describeAlarm(buzzer, 'Soverom', 'no'),
     describeAlarm(buzzer, 'Kontor', 'no'),
   );
 });
 
-test('faller tilbake til ID når både rom og tid mangler', () => {
+test('falls back to the ID when both room and time are missing', () => {
   const broken = { id: '99', startTime: '', recurrence: '', programURI: BUZZER_URI };
   assert.strictEqual(describeAlarm(broken, '', 'no'), 'Alarm 99');
 });
 
-test('klarer seg uten rom, men beholder tiden', () => {
+test('manages without a room, but keeps the time', () => {
   assert.strictEqual(describeAlarm(buzzer, '', 'no'), '08:00 (Daglig)');
 });
