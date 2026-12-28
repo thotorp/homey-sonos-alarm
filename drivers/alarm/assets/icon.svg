@@ -3,7 +3,7 @@
   The alarm device: a classic alarm clock with two bells.
 
   Must be a different shape from the app icon, otherwise the app and the device
-  are impossible to tell apart in the list. The app icon is therefore a speaker.
+  are impossible to tell apart in the list. The app icon is the Sonos wordmark.
 -->
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <g fill="#000000">
