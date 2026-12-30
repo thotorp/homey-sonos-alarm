@@ -12,7 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 
-**[What it can do](#what-it-can-and-cannot-do)** · **[Setup](#setup)** · **[Flow cards](#flow-cards)** · **[How it works](#how-it-works)** · **[Development](#development)**
+**[What it can do](#what-it-can-and-cannot-do)** · **[Setup](#setup)** · **[Screenshots](#screenshots)** · **[Flow cards](#flow-cards)** · **[How it works](#how-it-works)** · **[Development](#development)**
 
 **Sonos Alarms for Homey** controls the alarms on your Sonos speakers from Flows: set the time,
 volume and repeat days, or turn an alarm on or off entirely.
@@ -50,6 +50,15 @@ its schedule.
 2. Every alarm that already exists in the Sonos app shows up as a device.
 3. If discovery finds nothing (some VLAN setups drop multicast), enter a
    speaker's IP address manually in the app settings.
+
+## Screenshots
+
+<p align="center">
+  <a href="docs/screenshots/find-speakers.png"><img src="docs/screenshots/find-speakers.png" alt="Finding the speakers on the local network" width="200"></a>
+  <a href="docs/screenshots/new-alarm.png"><img src="docs/screenshots/new-alarm.png" alt="Creating an alarm: room, sound, time, days and volume" width="200"></a>
+  <a href="docs/screenshots/device.png"><img src="docs/screenshots/device.png" alt="A room device showing the next alarm and a summary" width="200"></a>
+  <a href="docs/screenshots/settings.png"><img src="docs/screenshots/settings.png" alt="Editing an alarm from the device settings" width="200"></a>
+</p>
 
 ## Flow cards
 
