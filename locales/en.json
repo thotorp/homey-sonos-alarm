@@ -1,4 +1,28 @@
 {
+  "days": {
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat"
+  },
+  "recurrence": {
+    "once": "Once",
+    "daily": "Daily",
+    "weekdays": "Weekdays",
+    "weekends": "Weekends"
+  },
+  "summary": {
+    "noAlarms": "No alarms",
+    "none": "None",
+    "sounds": "__count__ sounds:"
+  },
+  "alarm": {
+    "music": "music",
+    "fallback": "Alarm"
+  },
   "device": {
     "missing": "This alarm no longer exists in Sonos"
   },
@@ -69,13 +93,6 @@
     "presetDaily": "Every day",
     "presetWeekdays": "Weekdays",
     "presetWeekends": "Weekends",
-    "mon": "Mon",
-    "tue": "Tue",
-    "wed": "Wed",
-    "thu": "Thu",
-    "fri": "Fri",
-    "sat": "Sat",
-    "sun": "Sun",
     "scriptError": "Error in the pairing window: ",
     "existing": "Alarms in this room",
     "noAlarms": "No alarms in this room yet.",

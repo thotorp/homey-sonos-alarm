@@ -194,5 +194,9 @@
   "1.5.2": {
     "en": "The links to the source code, the issue tracker and the sponsor button now point to the renamed GitHub account.",
     "no": "Lenkene til kildekoden, feilsporeren og sponsorknappen peker nå til det nye GitHub-kontonavnet."
+  },
+  "1.6.0": {
+    "en": "The app now speaks every language Homey supports. Dutch, German, French, Italian, Swedish, Spanish, Danish, Russian, Polish, Korean and Arabic join English and Norwegian, and the text that used to be built into the code is translated too.",
+    "no": "Appen snakker nå alle språkene Homey støtter. Nederlandsk, tysk, fransk, italiensk, svensk, spansk, dansk, russisk, polsk, koreansk og arabisk kommer i tillegg til engelsk og norsk, og teksten som før lå i koden er oversatt den også."
   }
 }

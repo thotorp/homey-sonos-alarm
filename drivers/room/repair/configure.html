@@ -68,13 +68,13 @@
     <button type="button" id="p-weekends" data-days="06"></button>
   </div>
   <div class="days" id="days">
-    <button type="button" class="on" data-day="1" data-key="mon"></button>
-    <button type="button" class="on" data-day="2" data-key="tue"></button>
-    <button type="button" class="on" data-day="3" data-key="wed"></button>
-    <button type="button" class="on" data-day="4" data-key="thu"></button>
-    <button type="button" class="on" data-day="5" data-key="fri"></button>
-    <button type="button" data-day="6" data-key="sat"></button>
-    <button type="button" data-day="0" data-key="sun"></button>
+    <button type="button" class="on" data-day="1" data-key="days.mon"></button>
+    <button type="button" class="on" data-day="2" data-key="days.tue"></button>
+    <button type="button" class="on" data-day="3" data-key="days.wed"></button>
+    <button type="button" class="on" data-day="4" data-key="days.thu"></button>
+    <button type="button" class="on" data-day="5" data-key="days.fri"></button>
+    <button type="button" data-day="6" data-key="days.sat"></button>
+    <button type="button" data-day="0" data-key="days.sun"></button>
   </div>
 
   <label for="volume"><span id="volumeLabel"></span>: <span id="volumeValue">30</span></label>
@@ -91,6 +91,9 @@
 </div>
 
 <script type="application/javascript">
+  // Arabisk skrives hoyre mot venstre. dir="auto" lar nettleseren lese retningen
+  // ut av teksten selv, slik at visningen snur uten at spraket maa slaas opp.
+  document.documentElement.setAttribute('dir', 'auto');
 // A separate function: all views in a session share one global scope, and two that
 // declare the same name with const kill the whole script.
 (function () {
@@ -101,7 +104,7 @@
     resultEl.className = cls || '';
   }
 
-  function t(key) { return Homey.__('pair.' + key); }
+  function t(key) { return Homey.__(key.indexOf('.') === -1 ? 'pair.' + key : key); }
 
   window.onerror = function (message, source, line) {
     show(t('scriptError') + message + ' (' + line + ')', 'bad');

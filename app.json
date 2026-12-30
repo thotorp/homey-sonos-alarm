@@ -1,6 +1,6 @@
 {
   "id": "com.thomastorp.sonos-alarm",
-  "version": "1.5.2",
+  "version": "1.6.0",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -12,7 +12,18 @@
   },
   "description": {
     "en": "Every Sonos speaker becomes an alarm clock you can automate.",
-    "no": "Hver Sonos-høyttaler blir en vekkerklokke du kan automatisere."
+    "no": "Hver Sonos-høyttaler blir en vekkerklokke du kan automatisere.",
+    "nl": "Elke Sonos-speaker wordt een wekker die je kunt automatiseren.",
+    "de": "Jeder Sonos-Lautsprecher wird zu einem Wecker, den du automatisieren kannst.",
+    "fr": "Chaque enceinte Sonos devient un réveil que tu peux automatiser.",
+    "it": "Ogni altoparlante Sonos diventa una sveglia che puoi automatizzare.",
+    "sv": "Varje Sonos-högtalare blir en väckarklocka du kan automatisera.",
+    "da": "Hver Sonos-højttaler bliver et vækkeur, du kan automatisere.",
+    "es": "Cada altavoz Sonos se convierte en un despertador que puedes automatizar.",
+    "pl": "Każdy głośnik Sonos staje się budzikiem, który możesz zautomatyzować.",
+    "ru": "Каждая колонка Sonos становится будильником, который можно автоматизировать.",
+    "ko": "모든 Sonos 스피커가 자동화할 수 있는 알람 시계가 됩니다.",
+    "ar": "يتحول كل مكبر صوت Sonos إلى منبه يمكنك أتمتته."
   },
   "category": [
     "music"
@@ -113,7 +124,18 @@
       "type": "string",
       "title": {
         "en": "Time",
-        "no": "Tidspunkt"
+        "no": "Tidspunkt",
+        "nl": "Tijd",
+        "de": "Uhrzeit",
+        "fr": "Heure",
+        "it": "Ora",
+        "sv": "Tid",
+        "da": "Tidspunkt",
+        "es": "Hora",
+        "pl": "Godzina",
+        "ru": "Время",
+        "ko": "시간",
+        "ar": "الوقت"
       },
       "getable": true,
       "setable": false,
@@ -124,7 +146,18 @@
       "type": "string",
       "title": {
         "en": "Repeats",
-        "no": "Gjentas"
+        "no": "Gjentas",
+        "nl": "Herhaalt",
+        "de": "Wiederholung",
+        "fr": "Répétition",
+        "it": "Ripetizione",
+        "sv": "Upprepas",
+        "da": "Gentager",
+        "es": "Repetición",
+        "pl": "Powtarza",
+        "ru": "Повтор",
+        "ko": "반복",
+        "ar": "التكرار"
       },
       "getable": true,
       "setable": false,
@@ -135,7 +168,18 @@
       "type": "string",
       "title": {
         "en": "Room",
-        "no": "Rom"
+        "no": "Rom",
+        "nl": "Kamer",
+        "de": "Raum",
+        "fr": "Pièce",
+        "it": "Stanza",
+        "sv": "Rum",
+        "da": "Rum",
+        "es": "Habitación",
+        "pl": "Pokój",
+        "ru": "Комната",
+        "ko": "방",
+        "ar": "الغرفة"
       },
       "getable": true,
       "setable": false,
@@ -146,7 +190,18 @@
       "type": "string",
       "title": {
         "en": "Next alarm",
-        "no": "Neste alarm"
+        "no": "Neste alarm",
+        "nl": "Volgende wekker",
+        "de": "Nächster Wecker",
+        "fr": "Prochaine alarme",
+        "it": "Prossima sveglia",
+        "sv": "Nästa alarm",
+        "da": "Næste alarm",
+        "es": "Próxima alarma",
+        "pl": "Następny alarm",
+        "ru": "Следующий будильник",
+        "ko": "다음 알람",
+        "ar": "المنبه التالي"
       },
       "getable": true,
       "setable": false,
@@ -157,7 +212,18 @@
       "type": "string",
       "title": {
         "en": "Alarms",
-        "no": "Alarmer"
+        "no": "Alarmer",
+        "nl": "Wekkers",
+        "de": "Wecker",
+        "fr": "Alarmes",
+        "it": "Sveglie",
+        "sv": "Alarm",
+        "da": "Alarmer",
+        "es": "Alarmas",
+        "pl": "Alarmy",
+        "ru": "Будильники",
+        "ko": "알람",
+        "ar": "المنبهات"
       },
       "getable": true,
       "setable": false,
@@ -168,7 +234,18 @@
       "type": "number",
       "title": {
         "en": "Number of alarms",
-        "no": "Antall alarmer"
+        "no": "Antall alarmer",
+        "nl": "Aantal wekkers",
+        "de": "Anzahl Wecker",
+        "fr": "Nombre d’alarmes",
+        "it": "Numero di sveglie",
+        "sv": "Antal alarm",
+        "da": "Antal alarmer",
+        "es": "Número de alarmas",
+        "pl": "Liczba alarmów",
+        "ru": "Число будильников",
+        "ko": "알람 개수",
+        "ar": "عدد المنبهات"
       },
       "getable": true,
       "setable": false,
@@ -180,7 +257,18 @@
       "type": "number",
       "title": {
         "en": "Alarm volume",
-        "no": "Alarmvolum"
+        "no": "Alarmvolum",
+        "nl": "Wekkervolume",
+        "de": "Wecker-Lautstärke",
+        "fr": "Volume de l’alarme",
+        "it": "Volume sveglia",
+        "sv": "Alarmvolym",
+        "da": "Alarmlydstyrke",
+        "es": "Volumen de la alarma",
+        "pl": "Głośność alarmu",
+        "ru": "Громкость будильника",
+        "ko": "알람 음량",
+        "ar": "مستوى صوت المنبه"
       },
       "getable": true,
       "setable": true,
@@ -201,11 +289,33 @@
         "id": "sonos_alarm_set_time",
         "title": {
           "en": "Set the alarm time",
-          "no": "Sett alarmtidspunktet"
+          "no": "Sett alarmtidspunktet",
+          "nl": "Stel de wekkertijd in",
+          "de": "Weckzeit einstellen",
+          "fr": "Régler l’heure de l’alarme",
+          "it": "Imposta l’ora della sveglia",
+          "sv": "Ställ in alarmtiden",
+          "da": "Indstil alarmtidspunktet",
+          "es": "Ajustar la hora de la alarma",
+          "pl": "Ustaw godzinę alarmu",
+          "ru": "Задать время будильника",
+          "ko": "알람 시간 설정",
+          "ar": "ضبط وقت المنبه"
         },
         "titleFormatted": {
           "en": "Set the alarm to [[time]]",
-          "no": "Sett alarmen til [[time]]"
+          "no": "Sett alarmen til [[time]]",
+          "nl": "Zet de wekker op [[time]]",
+          "de": "Wecker auf [[time]] stellen",
+          "fr": "Régler l’alarme sur [[time]]",
+          "it": "Imposta la sveglia su [[time]]",
+          "sv": "Ställ alarmet på [[time]]",
+          "da": "Sæt alarmen til [[time]]",
+          "es": "Poner la alarma a las [[time]]",
+          "pl": "Ustaw alarm na [[time]]",
+          "ru": "Установить будильник на [[time]]",
+          "ko": "알람을 [[time]]으로 설정",
+          "ar": "ضبط المنبه على [[time]]"
         },
         "args": [
           {
@@ -218,7 +328,18 @@
             "type": "time",
             "title": {
               "en": "Time",
-              "no": "Tidspunkt"
+              "no": "Tidspunkt",
+              "nl": "Tijd",
+              "de": "Uhrzeit",
+              "fr": "Heure",
+              "it": "Ora",
+              "sv": "Tid",
+              "da": "Tidspunkt",
+              "es": "Hora",
+              "pl": "Godzina",
+              "ru": "Время",
+              "ko": "시간",
+              "ar": "الوقت"
             }
           }
         ]
@@ -227,11 +348,33 @@
         "id": "sonos_alarm_set_volume",
         "title": {
           "en": "Set the alarm volume",
-          "no": "Sett alarmvolumet"
+          "no": "Sett alarmvolumet",
+          "nl": "Stel het wekkervolume in",
+          "de": "Wecker-Lautstärke einstellen",
+          "fr": "Régler le volume de l’alarme",
+          "it": "Imposta il volume della sveglia",
+          "sv": "Ställ in alarmvolymen",
+          "da": "Indstil alarmens lydstyrke",
+          "es": "Ajustar el volumen de la alarma",
+          "pl": "Ustaw głośność alarmu",
+          "ru": "Задать громкость будильника",
+          "ko": "알람 음량 설정",
+          "ar": "ضبط مستوى صوت المنبه"
         },
         "titleFormatted": {
           "en": "Set the alarm volume to [[volume]]",
-          "no": "Sett alarmvolumet til [[volume]]"
+          "no": "Sett alarmvolumet til [[volume]]",
+          "nl": "Zet het wekkervolume op [[volume]]",
+          "de": "Wecker-Lautstärke auf [[volume]] stellen",
+          "fr": "Régler le volume de l’alarme sur [[volume]]",
+          "it": "Imposta il volume della sveglia su [[volume]]",
+          "sv": "Ställ alarmvolymen på [[volume]]",
+          "da": "Sæt alarmens lydstyrke til [[volume]]",
+          "es": "Poner el volumen de la alarma en [[volume]]",
+          "pl": "Ustaw głośność alarmu na [[volume]]",
+          "ru": "Установить громкость будильника на [[volume]]",
+          "ko": "알람 음량을 [[volume]]으로 설정",
+          "ar": "ضبط مستوى صوت المنبه على [[volume]]"
         },
         "args": [
           {
@@ -244,7 +387,18 @@
             "type": "number",
             "title": {
               "en": "Volume",
-              "no": "Volum"
+              "no": "Volum",
+              "nl": "Volume",
+              "de": "Lautstärke",
+              "fr": "Volume",
+              "it": "Volume",
+              "sv": "Volym",
+              "da": "Lydstyrke",
+              "es": "Volumen",
+              "pl": "Głośność",
+              "ru": "Громкость",
+              "ko": "음량",
+              "ar": "مستوى الصوت"
             },
             "min": 0,
             "max": 100,
@@ -257,11 +411,33 @@
         "id": "sonos_alarm_set_recurrence",
         "title": {
           "en": "Set how the alarm repeats",
-          "no": "Sett hvordan alarmen gjentas"
+          "no": "Sett hvordan alarmen gjentas",
+          "nl": "Stel in hoe de wekker herhaalt",
+          "de": "Wiederholung des Weckers einstellen",
+          "fr": "Définir la répétition de l’alarme",
+          "it": "Imposta la ripetizione della sveglia",
+          "sv": "Ställ in hur alarmet upprepas",
+          "da": "Indstil hvordan alarmen gentages",
+          "es": "Definir cómo se repite la alarma",
+          "pl": "Ustaw powtarzanie alarmu",
+          "ru": "Задать повтор будильника",
+          "ko": "알람 반복 설정",
+          "ar": "ضبط تكرار المنبه"
         },
         "titleFormatted": {
           "en": "Repeat the alarm [[recurrence]]",
-          "no": "Gjenta alarmen [[recurrence]]"
+          "no": "Gjenta alarmen [[recurrence]]",
+          "nl": "Herhaal de wekker [[recurrence]]",
+          "de": "Wecker [[recurrence]] wiederholen",
+          "fr": "Répéter l’alarme [[recurrence]]",
+          "it": "Ripeti la sveglia [[recurrence]]",
+          "sv": "Upprepa alarmet [[recurrence]]",
+          "da": "Gentag alarmen [[recurrence]]",
+          "es": "Repetir la alarma [[recurrence]]",
+          "pl": "Powtarzaj alarm [[recurrence]]",
+          "ru": "Повторять будильник [[recurrence]]",
+          "ko": "알람을 [[recurrence]] 반복",
+          "ar": "تكرار المنبه [[recurrence]]"
         },
         "args": [
           {
@@ -274,35 +450,90 @@
             "type": "dropdown",
             "title": {
               "en": "Repeats",
-              "no": "Gjentas"
+              "no": "Gjentas",
+              "nl": "Herhaalt",
+              "de": "Wiederholung",
+              "fr": "Répétition",
+              "it": "Ripetizione",
+              "sv": "Upprepas",
+              "da": "Gentager",
+              "es": "Repetición",
+              "pl": "Powtarza",
+              "ru": "Повтор",
+              "ko": "반복",
+              "ar": "التكرار"
             },
             "values": [
               {
                 "id": "ONCE",
                 "title": {
                   "en": "once",
-                  "no": "én gang"
+                  "no": "én gang",
+                  "nl": "eenmalig",
+                  "de": "einmalig",
+                  "fr": "une fois",
+                  "it": "una volta",
+                  "sv": "en gång",
+                  "da": "én gang",
+                  "es": "una vez",
+                  "pl": "raz",
+                  "ru": "один раз",
+                  "ko": "한 번",
+                  "ar": "مرة واحدة"
                 }
               },
               {
                 "id": "DAILY",
                 "title": {
                   "en": "daily",
-                  "no": "daglig"
+                  "no": "daglig",
+                  "nl": "dagelijks",
+                  "de": "täglich",
+                  "fr": "tous les jours",
+                  "it": "ogni giorno",
+                  "sv": "dagligen",
+                  "da": "dagligt",
+                  "es": "a diario",
+                  "pl": "codziennie",
+                  "ru": "ежедневно",
+                  "ko": "매일",
+                  "ar": "يوميًا"
                 }
               },
               {
                 "id": "WEEKDAYS",
                 "title": {
                   "en": "on weekdays",
-                  "no": "på ukedager"
+                  "no": "på ukedager",
+                  "nl": "op weekdagen",
+                  "de": "an Wochentagen",
+                  "fr": "en semaine",
+                  "it": "nei giorni feriali",
+                  "sv": "på vardagar",
+                  "da": "på hverdage",
+                  "es": "entre semana",
+                  "pl": "w dni robocze",
+                  "ru": "по будням",
+                  "ko": "평일에",
+                  "ar": "في أيام الأسبوع"
                 }
               },
               {
                 "id": "WEEKENDS",
                 "title": {
                   "en": "on weekends",
-                  "no": "i helgen"
+                  "no": "i helgen",
+                  "nl": "in het weekend",
+                  "de": "am Wochenende",
+                  "fr": "le week-end",
+                  "it": "nel fine settimana",
+                  "sv": "på helger",
+                  "da": "i weekenden",
+                  "es": "los fines de semana",
+                  "pl": "w weekendy",
+                  "ru": "по выходным",
+                  "ko": "주말에",
+                  "ar": "في عطلة نهاية الأسبوع"
                 }
               }
             ]
@@ -313,11 +544,33 @@
         "id": "sonos_alarm_set_days",
         "title": {
           "en": "Set the alarm days",
-          "no": "Sett alarmdagene"
+          "no": "Sett alarmdagene",
+          "nl": "Stel de wekkerdagen in",
+          "de": "Weckertage einstellen",
+          "fr": "Définir les jours de l’alarme",
+          "it": "Imposta i giorni della sveglia",
+          "sv": "Ställ in alarmets dagar",
+          "da": "Indstil alarmens dage",
+          "es": "Definir los días de la alarma",
+          "pl": "Ustaw dni alarmu",
+          "ru": "Задать дни будильника",
+          "ko": "알람 요일 설정",
+          "ar": "ضبط أيام المنبه"
         },
         "titleFormatted": {
           "en": "Repeat the alarm — Mon [[monday]], Tue [[tuesday]], Wed [[wednesday]], Thu [[thursday]], Fri [[friday]], Sat [[saturday]], Sun [[sunday]]",
-          "no": "Gjenta alarmen — man [[monday]], tir [[tuesday]], ons [[wednesday]], tor [[thursday]], fre [[friday]], lør [[saturday]], søn [[sunday]]"
+          "no": "Gjenta alarmen — man [[monday]], tir [[tuesday]], ons [[wednesday]], tor [[thursday]], fre [[friday]], lør [[saturday]], søn [[sunday]]",
+          "nl": "Herhaal de wekker: ma [[monday]], di [[tuesday]], wo [[wednesday]], do [[thursday]], vr [[friday]], za [[saturday]], zo [[sunday]]",
+          "de": "Wecker wiederholen: Mo [[monday]], Di [[tuesday]], Mi [[wednesday]], Do [[thursday]], Fr [[friday]], Sa [[saturday]], So [[sunday]]",
+          "fr": "Répéter l’alarme : lun [[monday]], mar [[tuesday]], mer [[wednesday]], jeu [[thursday]], ven [[friday]], sam [[saturday]], dim [[sunday]]",
+          "it": "Ripeti la sveglia: lun [[monday]], mar [[tuesday]], mer [[wednesday]], gio [[thursday]], ven [[friday]], sab [[saturday]], dom [[sunday]]",
+          "sv": "Upprepa alarmet: mån [[monday]], tis [[tuesday]], ons [[wednesday]], tors [[thursday]], fre [[friday]], lör [[saturday]], sön [[sunday]]",
+          "da": "Gentag alarmen: man [[monday]], tir [[tuesday]], ons [[wednesday]], tor [[thursday]], fre [[friday]], lør [[saturday]], søn [[sunday]]",
+          "es": "Repetir la alarma: lun [[monday]], mar [[tuesday]], mié [[wednesday]], jue [[thursday]], vie [[friday]], sáb [[saturday]], dom [[sunday]]",
+          "pl": "Powtarzaj alarm: pn [[monday]], wt [[tuesday]], śr [[wednesday]], cz [[thursday]], pt [[friday]], sb [[saturday]], nd [[sunday]]",
+          "ru": "Повторять будильник: пн [[monday]], вт [[tuesday]], ср [[wednesday]], чт [[thursday]], пт [[friday]], сб [[saturday]], вс [[sunday]]",
+          "ko": "알람 반복: 월 [[monday]], 화 [[tuesday]], 수 [[wednesday]], 목 [[thursday]], 금 [[friday]], 토 [[saturday]], 일 [[sunday]]",
+          "ar": "تكرار المنبه: إثن [[monday]]، ثلا [[tuesday]]، أرب [[wednesday]]، خمي [[thursday]]، جمع [[friday]]، سبت [[saturday]]، أحد [[sunday]]"
         },
         "args": [
           {
@@ -330,21 +583,54 @@
             "type": "dropdown",
             "title": {
               "en": "Monday",
-              "no": "Mandag"
+              "no": "Mandag",
+              "nl": "Maandag",
+              "de": "Montag",
+              "fr": "Lundi",
+              "it": "Lunedì",
+              "sv": "Måndag",
+              "da": "Mandag",
+              "es": "Lunes",
+              "pl": "Poniedziałek",
+              "ru": "Понедельник",
+              "ko": "월요일",
+              "ar": "الإثنين"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -354,21 +640,54 @@
             "type": "dropdown",
             "title": {
               "en": "Tuesday",
-              "no": "Tirsdag"
+              "no": "Tirsdag",
+              "nl": "Dinsdag",
+              "de": "Dienstag",
+              "fr": "Mardi",
+              "it": "Martedì",
+              "sv": "Tisdag",
+              "da": "Tirsdag",
+              "es": "Martes",
+              "pl": "Wtorek",
+              "ru": "Вторник",
+              "ko": "화요일",
+              "ar": "الثلاثاء"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -378,21 +697,54 @@
             "type": "dropdown",
             "title": {
               "en": "Wednesday",
-              "no": "Onsdag"
+              "no": "Onsdag",
+              "nl": "Woensdag",
+              "de": "Mittwoch",
+              "fr": "Mercredi",
+              "it": "Mercoledì",
+              "sv": "Onsdag",
+              "da": "Onsdag",
+              "es": "Miércoles",
+              "pl": "Środa",
+              "ru": "Среда",
+              "ko": "수요일",
+              "ar": "الأربعاء"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -402,21 +754,54 @@
             "type": "dropdown",
             "title": {
               "en": "Thursday",
-              "no": "Torsdag"
+              "no": "Torsdag",
+              "nl": "Donderdag",
+              "de": "Donnerstag",
+              "fr": "Jeudi",
+              "it": "Giovedì",
+              "sv": "Torsdag",
+              "da": "Torsdag",
+              "es": "Jueves",
+              "pl": "Czwartek",
+              "ru": "Четверг",
+              "ko": "목요일",
+              "ar": "الخميس"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -426,21 +811,54 @@
             "type": "dropdown",
             "title": {
               "en": "Friday",
-              "no": "Fredag"
+              "no": "Fredag",
+              "nl": "Vrijdag",
+              "de": "Freitag",
+              "fr": "Vendredi",
+              "it": "Venerdì",
+              "sv": "Fredag",
+              "da": "Fredag",
+              "es": "Viernes",
+              "pl": "Piątek",
+              "ru": "Пятница",
+              "ko": "금요일",
+              "ar": "الجمعة"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -450,21 +868,54 @@
             "type": "dropdown",
             "title": {
               "en": "Saturday",
-              "no": "Lørdag"
+              "no": "Lørdag",
+              "nl": "Zaterdag",
+              "de": "Samstag",
+              "fr": "Samedi",
+              "it": "Sabato",
+              "sv": "Lördag",
+              "da": "Lørdag",
+              "es": "Sábado",
+              "pl": "Sobota",
+              "ru": "Суббота",
+              "ko": "토요일",
+              "ar": "السبت"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -474,21 +925,54 @@
             "type": "dropdown",
             "title": {
               "en": "Sunday",
-              "no": "Søndag"
+              "no": "Søndag",
+              "nl": "Zondag",
+              "de": "Sonntag",
+              "fr": "Dimanche",
+              "it": "Domenica",
+              "sv": "Söndag",
+              "da": "Søndag",
+              "es": "Domingo",
+              "pl": "Niedziela",
+              "ru": "Воскресенье",
+              "ko": "일요일",
+              "ar": "الأحد"
             },
             "values": [
               {
                 "id": "yes",
                 "title": {
                   "en": "yes",
-                  "no": "ja"
+                  "no": "ja",
+                  "nl": "ja",
+                  "de": "ja",
+                  "fr": "oui",
+                  "it": "sì",
+                  "sv": "ja",
+                  "da": "ja",
+                  "es": "sí",
+                  "pl": "tak",
+                  "ru": "да",
+                  "ko": "예",
+                  "ar": "نعم"
                 }
               },
               {
                 "id": "no",
                 "title": {
                   "en": "no",
-                  "no": "nei"
+                  "no": "nei",
+                  "nl": "nee",
+                  "de": "nein",
+                  "fr": "non",
+                  "it": "no",
+                  "sv": "nej",
+                  "da": "nej",
+                  "es": "no",
+                  "pl": "nie",
+                  "ru": "нет",
+                  "ko": "아니요",
+                  "ar": "لا"
                 }
               }
             ]
@@ -499,15 +983,48 @@
         "id": "sonos_alarm_create",
         "title": {
           "en": "Create an alarm",
-          "no": "Opprett en alarm"
+          "no": "Opprett en alarm",
+          "nl": "Maak een wekker",
+          "de": "Wecker erstellen",
+          "fr": "Créer une alarme",
+          "it": "Crea una sveglia",
+          "sv": "Skapa ett alarm",
+          "da": "Opret en alarm",
+          "es": "Crear una alarma",
+          "pl": "Utwórz alarm",
+          "ru": "Создать будильник",
+          "ko": "알람 만들기",
+          "ar": "إنشاء منبه"
         },
         "titleFormatted": {
           "en": "Create an alarm in [[room]] at [[time]] playing [[source]], repeating [[recurrence]], at volume [[volume]]",
-          "no": "Opprett en alarm i [[room]] kl. [[time]] som spiller [[source]], gjentas [[recurrence]], med volum [[volume]]"
+          "no": "Opprett en alarm i [[room]] kl. [[time]] som spiller [[source]], gjentas [[recurrence]], med volum [[volume]]",
+          "nl": "Maak een wekker in [[room]] om [[time]] met [[source]], herhaling [[recurrence]], op volume [[volume]]",
+          "de": "Wecker in [[room]] um [[time]] mit [[source]] erstellen, Wiederholung [[recurrence]], Lautstärke [[volume]]",
+          "fr": "Créer une alarme dans [[room]] à [[time]] avec [[source]], répétition [[recurrence]], au volume [[volume]]",
+          "it": "Crea una sveglia in [[room]] alle [[time]] con [[source]], ripetizione [[recurrence]], volume [[volume]]",
+          "sv": "Skapa ett alarm i [[room]] klockan [[time]] med [[source]], upprepning [[recurrence]], volym [[volume]]",
+          "da": "Opret en alarm i [[room]] kl. [[time]] med [[source]], gentagelse [[recurrence]], lydstyrke [[volume]]",
+          "es": "Crear una alarma en [[room]] a las [[time]] con [[source]], repetición [[recurrence]], volumen [[volume]]",
+          "pl": "Utwórz alarm w [[room]] o [[time]] z [[source]], powtarzanie [[recurrence]], głośność [[volume]]",
+          "ru": "Создать будильник в [[room]] в [[time]] со звуком [[source]], повтор [[recurrence]], громкость [[volume]]",
+          "ko": "[[room]]에 [[time]] 알람 만들기, 사운드 [[source]], 반복 [[recurrence]], 음량 [[volume]]",
+          "ar": "إنشاء منبه في [[room]] عند [[time]] بالصوت [[source]]، التكرار [[recurrence]]، مستوى الصوت [[volume]]"
         },
         "hint": {
           "en": "The sound can be the built-in Sonos chime or any of your Sonos favourites, including radio stations.",
-          "no": "Lyden kan være den innebygde Sonos-tonen eller hvilken som helst av Sonos-favorittene dine, radiostasjoner inkludert."
+          "no": "Lyden kan være den innebygde Sonos-tonen eller hvilken som helst av Sonos-favorittene dine, radiostasjoner inkludert.",
+          "nl": "Het geluid kan de ingebouwde Sonos-toon zijn of een van je Sonos-favorieten, ook radiozenders.",
+          "de": "Der Klang kann der eingebaute Sonos-Klang sein oder einer deiner Sonos-Favoriten, auch Radiosender.",
+          "fr": "Le son peut être la sonnerie Sonos intégrée ou l’un de tes favoris Sonos, y compris des stations de radio.",
+          "it": "Il suono può essere il suono Sonos integrato o uno dei tuoi preferiti Sonos, comprese le stazioni radio.",
+          "sv": "Ljudet kan vara den inbyggda Sonos-tonen eller någon av dina Sonos-favoriter, även radiokanaler.",
+          "da": "Lyden kan være den indbyggede Sonos-tone eller en af dine Sonos-favoritter, også radiostationer.",
+          "es": "El sonido puede ser el tono integrado de Sonos o cualquiera de tus favoritos de Sonos, incluidas las emisoras de radio.",
+          "pl": "Dźwiękiem może być wbudowany dzwonek Sonos albo dowolny z ulubionych Sonos, w tym stacje radiowe.",
+          "ru": "Звуком может быть встроенный сигнал Sonos или любое из избранного Sonos, включая радиостанции.",
+          "ko": "사운드는 기본 Sonos 차임이거나 라디오 방송국을 포함한 Sonos 즐겨찾기 중 하나일 수 있습니다.",
+          "ar": "يمكن أن يكون الصوت نغمة Sonos المدمجة أو أيًا من مفضلات Sonos لديك، بما في ذلك محطات الراديو."
         },
         "args": [
           {
@@ -515,7 +1032,18 @@
             "type": "autocomplete",
             "title": {
               "en": "Room",
-              "no": "Rom"
+              "no": "Rom",
+              "nl": "Kamer",
+              "de": "Raum",
+              "fr": "Pièce",
+              "it": "Stanza",
+              "sv": "Rum",
+              "da": "Rum",
+              "es": "Habitación",
+              "pl": "Pokój",
+              "ru": "Комната",
+              "ko": "방",
+              "ar": "الغرفة"
             }
           },
           {
@@ -523,7 +1051,18 @@
             "type": "time",
             "title": {
               "en": "Time",
-              "no": "Tidspunkt"
+              "no": "Tidspunkt",
+              "nl": "Tijd",
+              "de": "Uhrzeit",
+              "fr": "Heure",
+              "it": "Ora",
+              "sv": "Tid",
+              "da": "Tidspunkt",
+              "es": "Hora",
+              "pl": "Godzina",
+              "ru": "Время",
+              "ko": "시간",
+              "ar": "الوقت"
             }
           },
           {
@@ -531,35 +1070,90 @@
             "type": "dropdown",
             "title": {
               "en": "Repeats",
-              "no": "Gjentas"
+              "no": "Gjentas",
+              "nl": "Herhaalt",
+              "de": "Wiederholung",
+              "fr": "Répétition",
+              "it": "Ripetizione",
+              "sv": "Upprepas",
+              "da": "Gentager",
+              "es": "Repetición",
+              "pl": "Powtarza",
+              "ru": "Повтор",
+              "ko": "반복",
+              "ar": "التكرار"
             },
             "values": [
               {
                 "id": "ONCE",
                 "title": {
                   "en": "once",
-                  "no": "én gang"
+                  "no": "én gang",
+                  "nl": "eenmalig",
+                  "de": "einmalig",
+                  "fr": "une fois",
+                  "it": "una volta",
+                  "sv": "en gång",
+                  "da": "én gang",
+                  "es": "una vez",
+                  "pl": "raz",
+                  "ru": "один раз",
+                  "ko": "한 번",
+                  "ar": "مرة واحدة"
                 }
               },
               {
                 "id": "DAILY",
                 "title": {
                   "en": "daily",
-                  "no": "daglig"
+                  "no": "daglig",
+                  "nl": "dagelijks",
+                  "de": "täglich",
+                  "fr": "tous les jours",
+                  "it": "ogni giorno",
+                  "sv": "dagligen",
+                  "da": "dagligt",
+                  "es": "a diario",
+                  "pl": "codziennie",
+                  "ru": "ежедневно",
+                  "ko": "매일",
+                  "ar": "يوميًا"
                 }
               },
               {
                 "id": "WEEKDAYS",
                 "title": {
                   "en": "on weekdays",
-                  "no": "på ukedager"
+                  "no": "på ukedager",
+                  "nl": "op weekdagen",
+                  "de": "an Wochentagen",
+                  "fr": "en semaine",
+                  "it": "nei giorni feriali",
+                  "sv": "på vardagar",
+                  "da": "på hverdage",
+                  "es": "entre semana",
+                  "pl": "w dni robocze",
+                  "ru": "по будням",
+                  "ko": "평일에",
+                  "ar": "في أيام الأسبوع"
                 }
               },
               {
                 "id": "WEEKENDS",
                 "title": {
                   "en": "on weekends",
-                  "no": "i helgen"
+                  "no": "i helgen",
+                  "nl": "in het weekend",
+                  "de": "am Wochenende",
+                  "fr": "le week-end",
+                  "it": "nel fine settimana",
+                  "sv": "på helger",
+                  "da": "i weekenden",
+                  "es": "los fines de semana",
+                  "pl": "w weekendy",
+                  "ru": "по выходным",
+                  "ko": "주말에",
+                  "ar": "في عطلة نهاية الأسبوع"
                 }
               }
             ]
@@ -569,7 +1163,18 @@
             "type": "number",
             "title": {
               "en": "Volume",
-              "no": "Volum"
+              "no": "Volum",
+              "nl": "Volume",
+              "de": "Lautstärke",
+              "fr": "Volume",
+              "it": "Volume",
+              "sv": "Volym",
+              "da": "Lydstyrke",
+              "es": "Volumen",
+              "pl": "Głośność",
+              "ru": "Громкость",
+              "ko": "음량",
+              "ar": "مستوى الصوت"
             },
             "min": 0,
             "max": 100,
@@ -581,7 +1186,18 @@
             "type": "autocomplete",
             "title": {
               "en": "Sound",
-              "no": "Lyd"
+              "no": "Lyd",
+              "nl": "Geluid",
+              "de": "Klang",
+              "fr": "Son",
+              "it": "Suono",
+              "sv": "Ljud",
+              "da": "Lyd",
+              "es": "Sonido",
+              "pl": "Dźwięk",
+              "ru": "Звук",
+              "ko": "사운드",
+              "ar": "الصوت"
             }
           }
         ]
@@ -590,11 +1206,33 @@
         "id": "sonos_alarm_enable_all",
         "title": {
           "en": "Turn on all alarms in every room",
-          "no": "Slå på alle alarmer i alle rom"
+          "no": "Slå på alle alarmer i alle rom",
+          "nl": "Zet alle wekkers in elke kamer aan",
+          "de": "Alle Wecker in allen Räumen einschalten",
+          "fr": "Activer toutes les alarmes dans toutes les pièces",
+          "it": "Attiva tutte le sveglie in ogni stanza",
+          "sv": "Slå på alla alarm i alla rum",
+          "da": "Slå alle alarmer til i alle rum",
+          "es": "Activar todas las alarmas en todas las habitaciones",
+          "pl": "Włącz wszystkie alarmy we wszystkich pokojach",
+          "ru": "Включить все будильники во всех комнатах",
+          "ko": "모든 방의 모든 알람 켜기",
+          "ar": "تشغيل كل المنبهات في جميع الغرف"
         },
         "hint": {
           "en": "Enables every Sonos alarm in the household, including alarms that have not been added to Homey.",
-          "no": "Aktiverer alle Sonos-alarmer i husholdningen, også alarmer som ikke er lagt til i Homey."
+          "no": "Aktiverer alle Sonos-alarmer i husholdningen, også alarmer som ikke er lagt til i Homey.",
+          "nl": "Schakelt elke Sonos-wekker in huis in, ook wekkers die niet aan Homey zijn toegevoegd.",
+          "de": "Schaltet jeden Sonos-Wecker im Haushalt ein, auch Wecker, die nicht zu Homey hinzugefügt wurden.",
+          "fr": "Active toutes les alarmes Sonos du foyer, y compris celles qui n’ont pas été ajoutées à Homey.",
+          "it": "Attiva ogni sveglia Sonos della casa, comprese quelle non aggiunte a Homey.",
+          "sv": "Slår på alla Sonos-alarm i hemmet, även alarm som inte lagts till i Homey.",
+          "da": "Slår alle Sonos-alarmer i hjemmet til, også alarmer der ikke er føjet til Homey.",
+          "es": "Activa todas las alarmas Sonos del hogar, incluidas las que no se han añadido a Homey.",
+          "pl": "Włącza każdy alarm Sonos w domu, również te niedodane do Homey.",
+          "ru": "Включает все будильники Sonos в доме, в том числе не добавленные в Homey.",
+          "ko": "Homey에 추가되지 않은 알람을 포함해 집 안의 모든 Sonos 알람을 켭니다.",
+          "ar": "يشغّل كل منبهات Sonos في المنزل، بما فيها المنبهات غير المضافة إلى Homey."
         },
         "args": []
       },
@@ -602,7 +1240,18 @@
         "id": "sonos_alarm_enable_room",
         "title": {
           "en": "Turn on all alarms in this room",
-          "no": "Slå på alle alarmer i dette rommet"
+          "no": "Slå på alle alarmer i dette rommet",
+          "nl": "Zet alle wekkers in deze kamer aan",
+          "de": "Alle Wecker in diesem Raum einschalten",
+          "fr": "Activer toutes les alarmes dans cette pièce",
+          "it": "Attiva tutte le sveglie in questa stanza",
+          "sv": "Slå på alla alarm i det här rummet",
+          "da": "Slå alle alarmer til i dette rum",
+          "es": "Activar todas las alarmas de esta habitación",
+          "pl": "Włącz wszystkie alarmy w tym pokoju",
+          "ru": "Включить все будильники в этой комнате",
+          "ko": "이 방의 모든 알람 켜기",
+          "ar": "تشغيل كل المنبهات في هذه الغرفة"
         },
         "args": [
           {
@@ -616,7 +1265,18 @@
         "id": "sonos_alarm_disable_room",
         "title": {
           "en": "Turn off all alarms in this room",
-          "no": "Slå av alle alarmer i dette rommet"
+          "no": "Slå av alle alarmer i dette rommet",
+          "nl": "Zet alle wekkers in deze kamer uit",
+          "de": "Alle Wecker in diesem Raum ausschalten",
+          "fr": "Désactiver toutes les alarmes dans cette pièce",
+          "it": "Disattiva tutte le sveglie in questa stanza",
+          "sv": "Stäng av alla alarm i det här rummet",
+          "da": "Slå alle alarmer fra i dette rum",
+          "es": "Desactivar todas las alarmas de esta habitación",
+          "pl": "Wyłącz wszystkie alarmy w tym pokoju",
+          "ru": "Выключить все будильники в этой комнате",
+          "ko": "이 방의 모든 알람 끄기",
+          "ar": "إيقاف كل المنبهات في هذه الغرفة"
         },
         "args": [
           {
@@ -630,11 +1290,33 @@
         "id": "sonos_alarm_delete_room",
         "title": {
           "en": "Delete all alarms in this room",
-          "no": "Slett alle alarmer i dette rommet"
+          "no": "Slett alle alarmer i dette rommet",
+          "nl": "Verwijder alle wekkers in deze kamer",
+          "de": "Alle Wecker in diesem Raum löschen",
+          "fr": "Supprimer toutes les alarmes de cette pièce",
+          "it": "Elimina tutte le sveglie in questa stanza",
+          "sv": "Ta bort alla alarm i det här rummet",
+          "da": "Slet alle alarmer i dette rum",
+          "es": "Eliminar todas las alarmas de esta habitación",
+          "pl": "Usuń wszystkie alarmy w tym pokoju",
+          "ru": "Удалить все будильники в этой комнате",
+          "ko": "이 방의 모든 알람 삭제",
+          "ar": "حذف كل المنبهات في هذه الغرفة"
         },
         "hint": {
           "en": "Permanently deletes the alarms. Sonos has no undo, and the alarms also disappear from the Sonos app. Homey devices for them become unavailable.",
-          "no": "Sletter alarmene for godt. Sonos har ingen angremulighet, og alarmene forsvinner også fra Sonos-appen. Homey-enheter for dem blir utilgjengelige."
+          "no": "Sletter alarmene for godt. Sonos har ingen angremulighet, og alarmene forsvinner også fra Sonos-appen. Homey-enheter for dem blir utilgjengelige.",
+          "nl": "Verwijdert de wekkers definitief. Sonos kent geen ongedaan maken, en de wekkers verdwijnen ook uit de Sonos-app. De Homey-apparaten ervoor worden onbeschikbaar.",
+          "de": "Löscht die Wecker endgültig. Sonos hat kein Rückgängig, und die Wecker verschwinden auch aus der Sonos-App. Die zugehörigen Homey-Geräte werden nicht mehr verfügbar.",
+          "fr": "Supprime définitivement les alarmes. Sonos n’a pas d’annulation, et les alarmes disparaissent aussi de l’app Sonos. Les appareils Homey correspondants deviennent indisponibles.",
+          "it": "Elimina definitivamente le sveglie. Sonos non ha un annulla, e le sveglie spariscono anche dall’app Sonos. I dispositivi Homey corrispondenti diventano non disponibili.",
+          "sv": "Tar bort alarmen permanent. Sonos har ingen ångra, och alarmen försvinner även ur Sonos-appen. Homey-enheterna för dem blir otillgängliga.",
+          "da": "Sletter alarmerne permanent. Sonos har ingen fortryd, og alarmerne forsvinder også fra Sonos-appen. Homey-enhederne for dem bliver utilgængelige.",
+          "es": "Elimina las alarmas de forma permanente. Sonos no tiene deshacer, y las alarmas también desaparecen de la app de Sonos. Los dispositivos de Homey correspondientes quedan no disponibles.",
+          "pl": "Trwale usuwa alarmy. Sonos nie ma cofania, a alarmy znikają też z aplikacji Sonos. Odpowiadające im urządzenia Homey stają się niedostępne.",
+          "ru": "Безвозвратно удаляет будильники. В Sonos нет отмены, и будильники исчезают также из приложения Sonos. Соответствующие устройства Homey становятся недоступными.",
+          "ko": "알람을 영구히 삭제합니다. Sonos에는 실행 취소가 없으며 알람은 Sonos 앱에서도 사라집니다. 해당 Homey 기기는 사용할 수 없게 됩니다.",
+          "ar": "يحذف المنبهات نهائيًا. لا يوجد تراجع في Sonos، وتختفي المنبهات أيضًا من تطبيق Sonos. وتصبح أجهزة Homey الخاصة بها غير متاحة."
         },
         "args": [
           {
@@ -648,11 +1330,33 @@
         "id": "sonos_alarm_delete_all",
         "title": {
           "en": "Delete all alarms in every room",
-          "no": "Slett alle alarmer i alle rom"
+          "no": "Slett alle alarmer i alle rom",
+          "nl": "Verwijder alle wekkers in elke kamer",
+          "de": "Alle Wecker in allen Räumen löschen",
+          "fr": "Supprimer toutes les alarmes dans toutes les pièces",
+          "it": "Elimina tutte le sveglie in ogni stanza",
+          "sv": "Ta bort alla alarm i alla rum",
+          "da": "Slet alle alarmer i alle rum",
+          "es": "Eliminar todas las alarmas en todas las habitaciones",
+          "pl": "Usuń wszystkie alarmy we wszystkich pokojach",
+          "ru": "Удалить все будильники во всех комнатах",
+          "ko": "모든 방의 모든 알람 삭제",
+          "ar": "حذف كل المنبهات في جميع الغرف"
         },
         "hint": {
           "en": "Permanently deletes every alarm in the household. Sonos has no undo. Be careful what triggers this.",
-          "no": "Sletter alle alarmer i husholdningen for godt. Sonos har ingen angremulighet. Vær forsiktig med hva som trigger dette."
+          "no": "Sletter alle alarmer i husholdningen for godt. Sonos har ingen angremulighet. Vær forsiktig med hva som trigger dette.",
+          "nl": "Verwijdert elke wekker in huis definitief. Sonos kent geen ongedaan maken. Let goed op wat dit activeert.",
+          "de": "Löscht jeden Wecker im Haushalt endgültig. Sonos hat kein Rückgängig. Achte darauf, was dies auslöst.",
+          "fr": "Supprime définitivement toutes les alarmes du foyer. Sonos n’a pas d’annulation. Fais attention à ce qui déclenche cette action.",
+          "it": "Elimina definitivamente ogni sveglia della casa. Sonos non ha un annulla. Fai attenzione a cosa la attiva.",
+          "sv": "Tar bort alla alarm i hemmet permanent. Sonos har ingen ångra. Var noga med vad som utlöser detta.",
+          "da": "Sletter alle alarmer i hjemmet permanent. Sonos har ingen fortryd. Vær omhyggelig med hvad der udløser dette.",
+          "es": "Elimina de forma permanente todas las alarmas del hogar. Sonos no tiene deshacer. Ten cuidado con lo que lo activa.",
+          "pl": "Trwale usuwa wszystkie alarmy w domu. Sonos nie ma cofania. Uważaj, co to uruchamia.",
+          "ru": "Безвозвратно удаляет все будильники в доме. В Sonos нет отмены. Будьте внимательны с тем, что это запускает.",
+          "ko": "집 안의 모든 알람을 영구히 삭제합니다. Sonos에는 실행 취소가 없습니다. 무엇이 이를 실행하는지 주의하세요.",
+          "ar": "يحذف نهائيًا كل منبه في المنزل. لا يوجد تراجع في Sonos. انتبه لما يُشغّل هذا الإجراء."
         },
         "args": []
       },
@@ -660,11 +1364,33 @@
         "id": "sonos_alarm_disable_all",
         "title": {
           "en": "Turn off all alarms in every room",
-          "no": "Slå av alle alarmer i alle rom"
+          "no": "Slå av alle alarmer i alle rom",
+          "nl": "Zet alle wekkers in elke kamer uit",
+          "de": "Alle Wecker in allen Räumen ausschalten",
+          "fr": "Désactiver toutes les alarmes dans toutes les pièces",
+          "it": "Disattiva tutte le sveglie in ogni stanza",
+          "sv": "Stäng av alla alarm i alla rum",
+          "da": "Slå alle alarmer fra i alle rum",
+          "es": "Desactivar todas las alarmas en todas las habitaciones",
+          "pl": "Wyłącz wszystkie alarmy we wszystkich pokojach",
+          "ru": "Выключить все будильники во всех комнатах",
+          "ko": "모든 방의 모든 알람 끄기",
+          "ar": "إيقاف كل المنبهات في جميع الغرف"
         },
         "hint": {
           "en": "Disables every Sonos alarm in the household, including alarms that have not been added to Homey.",
-          "no": "Deaktiverer alle Sonos-alarmer i husholdningen, også alarmer som ikke er lagt til i Homey."
+          "no": "Deaktiverer alle Sonos-alarmer i husholdningen, også alarmer som ikke er lagt til i Homey.",
+          "nl": "Schakelt elke Sonos-wekker in huis uit, ook wekkers die niet aan Homey zijn toegevoegd.",
+          "de": "Schaltet jeden Sonos-Wecker im Haushalt aus, auch Wecker, die nicht zu Homey hinzugefügt wurden.",
+          "fr": "Désactive toutes les alarmes Sonos du foyer, y compris celles qui n’ont pas été ajoutées à Homey.",
+          "it": "Disattiva ogni sveglia Sonos della casa, comprese quelle non aggiunte a Homey.",
+          "sv": "Stänger av alla Sonos-alarm i hemmet, även alarm som inte lagts till i Homey.",
+          "da": "Slår alle Sonos-alarmer i hjemmet fra, også alarmer der ikke er føjet til Homey.",
+          "es": "Desactiva todas las alarmas Sonos del hogar, incluidas las que no se han añadido a Homey.",
+          "pl": "Wyłącza każdy alarm Sonos w domu, również te niedodane do Homey.",
+          "ru": "Выключает все будильники Sonos в доме, в том числе не добавленные в Homey.",
+          "ko": "Homey에 추가되지 않은 알람을 포함해 집 안의 모든 Sonos 알람을 끕니다.",
+          "ar": "يوقف كل منبهات Sonos في المنزل، بما فيها المنبهات غير المضافة إلى Homey."
         },
         "args": []
       }
@@ -674,7 +1400,18 @@
         "id": "sonos_alarm_is_enabled",
         "title": {
           "en": "The alarm !{{is|is not}} enabled",
-          "no": "Alarmen !{{er|er ikke}} aktivert"
+          "no": "Alarmen !{{er|er ikke}} aktivert",
+          "nl": "De wekker !{{staat|staat niet}} aan",
+          "de": "Der Wecker !{{ist|ist nicht}} eingeschaltet",
+          "fr": "L’alarme !{{est|n’est pas}} activée",
+          "it": "La sveglia !{{è|non è}} attiva",
+          "sv": "Alarmet !{{är|är inte}} påslaget",
+          "da": "Alarmen !{{er|er ikke}} slået til",
+          "es": "La alarma !{{está|no está}} activada",
+          "pl": "Alarm !{{jest|nie jest}} włączony",
+          "ru": "Будильник !{{включён|не включён}}",
+          "ko": "알람이 !{{켜져 있음|켜져 있지 않음}}",
+          "ar": "المنبه !{{مُفعّل|غير مُفعّل}}"
         },
         "args": [
           {
@@ -691,7 +1428,18 @@
       "id": "room",
       "name": {
         "en": "Sonos Room",
-        "no": "Sonos-rom"
+        "no": "Sonos-rom",
+        "nl": "Sonos-kamer",
+        "de": "Sonos-Raum",
+        "fr": "Pièce Sonos",
+        "it": "Stanza Sonos",
+        "sv": "Sonos-rum",
+        "da": "Sonos-rum",
+        "es": "Habitación Sonos",
+        "pl": "Pokój Sonos",
+        "ru": "Комната Sonos",
+        "ko": "Sonos 방",
+        "ar": "غرفة Sonos"
       },
       "class": "other",
       "capabilities": [
@@ -704,7 +1452,18 @@
         "onoff": {
           "title": {
             "en": "Alarms in this room",
-            "no": "Alarmer i dette rommet"
+            "no": "Alarmer i dette rommet",
+            "nl": "Wekkers in deze kamer",
+            "de": "Wecker in diesem Raum",
+            "fr": "Alarmes dans cette pièce",
+            "it": "Sveglie in questa stanza",
+            "sv": "Alarm i det här rummet",
+            "da": "Alarmer i dette rum",
+            "es": "Alarmas en esta habitación",
+            "pl": "Alarmy w tym pokoju",
+            "ru": "Будильники в этой комнате",
+            "ko": "이 방의 알람",
+            "ar": "المنبهات في هذه الغرفة"
           }
         }
       },
@@ -713,7 +1472,18 @@
           "type": "group",
           "label": {
             "en": "New alarm",
-            "no": "Ny alarm"
+            "no": "Ny alarm",
+            "nl": "Nieuwe wekker",
+            "de": "Neuer Wecker",
+            "fr": "Nouvelle alarme",
+            "it": "Nuova sveglia",
+            "sv": "Nytt alarm",
+            "da": "Ny alarm",
+            "es": "Alarma nueva",
+            "pl": "Nowy alarm",
+            "ru": "Новый будильник",
+            "ko": "새 알람",
+            "ar": "منبه جديد"
           },
           "children": [
             {
@@ -721,11 +1491,33 @@
               "type": "text",
               "label": {
                 "en": "Time",
-                "no": "Tidspunkt"
+                "no": "Tidspunkt",
+                "nl": "Tijd",
+                "de": "Uhrzeit",
+                "fr": "Heure",
+                "it": "Ora",
+                "sv": "Tid",
+                "da": "Tidspunkt",
+                "es": "Hora",
+                "pl": "Godzina",
+                "ru": "Время",
+                "ko": "시간",
+                "ar": "الوقت"
               },
               "hint": {
                 "en": "24-hour clock. 0700, 700, 7, 07.30 and 07:30 all work.",
-                "no": "24-timers klokke. 0700, 700, 7, 07.30 og 07:30 fungerer alle."
+                "no": "24-timers klokke. 0700, 700, 7, 07.30 og 07:30 fungerer alle.",
+                "nl": "24-uursklok. 0700, 700, 7, 07.30 en 07:30 werken allemaal.",
+                "de": "24-Stunden-Uhr. 0700, 700, 7, 07.30 und 07:30 funktionieren alle.",
+                "fr": "Horloge 24 heures. 0700, 700, 7, 07.30 et 07:30 fonctionnent tous.",
+                "it": "Orologio a 24 ore. 0700, 700, 7, 07.30 e 07:30 funzionano tutti.",
+                "sv": "24-timmarsklocka. 0700, 700, 7, 07.30 och 07:30 fungerar alla.",
+                "da": "24-timers ur. 0700, 700, 7, 07.30 og 07:30 virker alle.",
+                "es": "Reloj de 24 horas. 0700, 700, 7, 07.30 y 07:30 funcionan todos.",
+                "pl": "Zegar 24-godzinny. Działają 0700, 700, 7, 07.30 i 07:30.",
+                "ru": "24-часовой формат. Подходят 0700, 700, 7, 07.30 и 07:30.",
+                "ko": "24시간제. 0700, 700, 7, 07.30, 07:30 모두 사용할 수 있습니다.",
+                "ar": "نظام 24 ساعة. تعمل جميعها: 0700 و700 و7 و07.30 و07:30."
               },
               "value": "07:00"
             },
@@ -734,11 +1526,33 @@
               "type": "label",
               "label": {
                 "en": "Your sounds",
-                "no": "Dine lyder"
+                "no": "Dine lyder",
+                "nl": "Jouw geluiden",
+                "de": "Deine Klänge",
+                "fr": "Tes sons",
+                "it": "I tuoi suoni",
+                "sv": "Dina ljud",
+                "da": "Dine lyde",
+                "es": "Tus sonidos",
+                "pl": "Twoje dźwięki",
+                "ru": "Ваши звуки",
+                "ko": "내 사운드",
+                "ar": "أصواتك"
               },
               "hint": {
                 "en": "Filled in from your own Sonos favourites and playlists. Copy a name into the field below.",
-                "no": "Fylles inn fra dine egne Sonos-favoritter og spillelister. Kopier et navn inn i feltet under."
+                "no": "Fylles inn fra dine egne Sonos-favoritter og spillelister. Kopier et navn inn i feltet under.",
+                "nl": "Ingevuld vanuit je eigen Sonos-favorieten en afspeellijsten. Kopieer een naam naar het veld hieronder.",
+                "de": "Gefüllt aus deinen eigenen Sonos-Favoriten und Playlists. Kopiere einen Namen in das Feld darunter.",
+                "fr": "Rempli à partir de tes propres favoris et listes de lecture Sonos. Copie un nom dans le champ ci-dessous.",
+                "it": "Compilato dai tuoi preferiti e dalle tue playlist Sonos. Copia un nome nel campo qui sotto.",
+                "sv": "Ifyllt från dina egna Sonos-favoriter och spellistor. Kopiera ett namn till fältet nedan.",
+                "da": "Udfyldt fra dine egne Sonos-favoritter og playlister. Kopier et navn ned i feltet nedenfor.",
+                "es": "Se rellena con tus propios favoritos y listas de Sonos. Copia un nombre en el campo de abajo.",
+                "pl": "Wypełniane z Twoich ulubionych i playlist Sonos. Skopiuj nazwę do pola poniżej.",
+                "ru": "Заполняется из вашего избранного и плейлистов Sonos. Скопируйте название в поле ниже.",
+                "ko": "내 Sonos 즐겨찾기와 재생목록에서 채워집니다. 아래 칸에 이름을 복사하세요.",
+                "ar": "تُملأ من مفضلاتك وقوائم تشغيل Sonos الخاصة بك. انسخ اسمًا إلى الحقل أدناه."
               },
               "value": ""
             },
@@ -747,11 +1561,33 @@
               "type": "text",
               "label": {
                 "en": "Sound",
-                "no": "Lyd"
+                "no": "Lyd",
+                "nl": "Geluid",
+                "de": "Klang",
+                "fr": "Son",
+                "it": "Suono",
+                "sv": "Ljud",
+                "da": "Lyd",
+                "es": "Sonido",
+                "pl": "Dźwięk",
+                "ru": "Звук",
+                "ko": "사운드",
+                "ar": "الصوت"
               },
               "hint": {
                 "en": "The built-in chime, or the name of one of your Sonos favourites or playlists as listed above. A name that does not match is reported with the full list.",
-                "no": "Den innebygde tonen, eller navnet på en av dine Sonos-favoritter eller spillelister slik de står listet over. Et navn som ikke treffer rapporteres med hele lista."
+                "no": "Den innebygde tonen, eller navnet på en av dine Sonos-favoritter eller spillelister slik de står listet over. Et navn som ikke treffer rapporteres med hele lista.",
+                "nl": "De ingebouwde toon, of de naam van een van je Sonos-favorieten of afspeellijsten zoals hierboven. Een naam die niet klopt wordt gemeld met de volledige lijst.",
+                "de": "Der eingebaute Klang oder der Name eines deiner Sonos-Favoriten oder einer Playlist wie oben aufgeführt. Ein Name, der nicht passt, wird mit der vollständigen Liste gemeldet.",
+                "fr": "La sonnerie intégrée, ou le nom d’un de tes favoris ou listes de lecture Sonos comme ci-dessus. Un nom qui ne correspond pas est signalé avec la liste complète.",
+                "it": "Il suono integrato, oppure il nome di uno dei tuoi preferiti o playlist Sonos come elencato sopra. Un nome che non corrisponde viene segnalato con l’elenco completo.",
+                "sv": "Den inbyggda tonen, eller namnet på en av dina Sonos-favoriter eller spellistor som listas ovan. Ett namn som inte stämmer rapporteras med hela listan.",
+                "da": "Den indbyggede tone, eller navnet på en af dine Sonos-favoritter eller playlister som vist ovenfor. Et navn der ikke passer, meldes med hele listen.",
+                "es": "El tono integrado, o el nombre de uno de tus favoritos o listas de Sonos como se indica arriba. Un nombre que no coincide se informa junto con la lista completa.",
+                "pl": "Wbudowany dzwonek albo nazwa jednego z ulubionych lub playlist Sonos z listy powyżej. Nazwa, która nie pasuje, jest zgłaszana wraz z pełną listą.",
+                "ru": "Встроенный сигнал или название одного из избранных Sonos либо плейлиста из списка выше. Если название не совпадает, оно сообщается вместе с полным списком.",
+                "ko": "기본 차임, 또는 위에 표시된 Sonos 즐겨찾기나 재생목록 중 하나의 이름입니다. 일치하지 않는 이름은 전체 목록과 함께 알려 줍니다.",
+                "ar": "النغمة المدمجة، أو اسم أحد مفضلات Sonos أو قوائم التشغيل كما هو مدرج أعلاه. يُبلَّغ عن أي اسم غير مطابق مع القائمة الكاملة."
               },
               "value": "Sonos chime"
             },
@@ -760,11 +1596,33 @@
               "type": "checkbox",
               "label": {
                 "en": "Apply when saving",
-                "no": "Bruk når du lagrer"
+                "no": "Bruk når du lagrer",
+                "nl": "Toepassen bij opslaan",
+                "de": "Beim Speichern anwenden",
+                "fr": "Appliquer à l’enregistrement",
+                "it": "Applica al salvataggio",
+                "sv": "Tillämpa vid sparande",
+                "da": "Anvend ved gem",
+                "es": "Aplicar al guardar",
+                "pl": "Zastosuj przy zapisie",
+                "ru": "Применять при сохранении",
+                "ko": "저장할 때 적용",
+                "ar": "التطبيق عند الحفظ"
               },
               "hint": {
                 "en": "On by default. Saving adds the alarm to this room, or updates the alarm that is already set to the same time — Sonos allows only one alarm per time per room, so the days, sound and volume you set here replace that alarm’s. Turn this off to edit the values without touching Sonos.",
-                "no": "På som standard. Lagring legger alarmen til i dette rommet, eller oppdaterer den alarmen som allerede står på samme klokkeslett — Sonos tillater bare én alarm per tidspunkt per rom, så dagene, lyden og volumet du setter her erstatter dens. Slå av for å endre verdiene uten å røre Sonos."
+                "no": "På som standard. Lagring legger alarmen til i dette rommet, eller oppdaterer den alarmen som allerede står på samme klokkeslett — Sonos tillater bare én alarm per tidspunkt per rom, så dagene, lyden og volumet du setter her erstatter dens. Slå av for å endre verdiene uten å røre Sonos.",
+                "nl": "Standaard aan. Opslaan voegt de wekker toe aan deze kamer, of werkt de wekker bij die al op dezelfde tijd staat. Sonos staat maar één wekker per tijd per kamer toe, dus de dagen, het geluid en het volume die je hier instelt vervangen die van die wekker. Zet dit uit om de waarden te bewerken zonder Sonos aan te raken.",
+                "de": "Standardmäßig an. Beim Speichern wird der Wecker diesem Raum hinzugefügt oder der Wecker aktualisiert, der schon auf dieselbe Uhrzeit gesetzt ist. Sonos erlaubt nur einen Wecker pro Uhrzeit und Raum, deshalb ersetzen die hier gesetzten Tage, der Klang und die Lautstärke die jenes Weckers. Schalte das aus, um die Werte zu ändern, ohne Sonos anzufassen.",
+                "fr": "Activé par défaut. L’enregistrement ajoute l’alarme à cette pièce, ou met à jour l’alarme déjà réglée à la même heure. Sonos n’autorise qu’une alarme par heure et par pièce, donc les jours, le son et le volume définis ici remplacent ceux de cette alarme. Désactive ceci pour modifier les valeurs sans toucher à Sonos.",
+                "it": "Attivo per impostazione predefinita. Il salvataggio aggiunge la sveglia a questa stanza, oppure aggiorna la sveglia già impostata alla stessa ora. Sonos consente una sola sveglia per ora e per stanza, quindi i giorni, il suono e il volume impostati qui sostituiscono quelli di quella sveglia. Disattivalo per modificare i valori senza toccare Sonos.",
+                "sv": "På som standard. Att spara lägger till alarmet i det här rummet, eller uppdaterar alarmet som redan är satt till samma tid. Sonos tillåter bara ett alarm per tid och rum, så dagarna, ljudet och volymen du ställer in här ersätter det alarmets. Stäng av detta för att ändra värdena utan att röra Sonos.",
+                "da": "Slået til som standard. Når du gemmer, føjes alarmen til dette rum, eller den alarm der allerede er sat til samme tidspunkt, opdateres. Sonos tillader kun én alarm per tidspunkt per rum, så de dage, den lyd og den lydstyrke du sætter her, erstatter den alarms. Slå dette fra for at redigere værdierne uden at røre Sonos.",
+                "es": "Activado por defecto. Al guardar se añade la alarma a esta habitación, o se actualiza la alarma que ya está puesta a la misma hora. Sonos solo permite una alarma por hora y habitación, así que los días, el sonido y el volumen que pongas aquí sustituyen a los de esa alarma. Desactívalo para editar los valores sin tocar Sonos.",
+                "pl": "Domyślnie włączone. Zapis dodaje alarm do tego pokoju albo aktualizuje alarm ustawiony już na tę samą godzinę. Sonos dopuszcza tylko jeden alarm na godzinę w pokoju, więc dni, dźwięk i głośność ustawione tutaj zastępują ustawienia tamtego alarmu. Wyłącz tę opcję, aby zmieniać wartości bez ruszania Sonos.",
+                "ru": "Включено по умолчанию. Сохранение добавляет будильник в эту комнату или обновляет будильник, уже заданный на то же время. Sonos допускает только один будильник на время в комнате, поэтому заданные здесь дни, звук и громкость заменяют его значения. Отключите это, чтобы менять значения, не трогая Sonos.",
+                "ko": "기본적으로 켜져 있습니다. 저장하면 이 방에 알람이 추가되거나, 같은 시간으로 이미 설정된 알람이 갱신됩니다. Sonos는 방마다 같은 시간에 알람을 하나만 허용하므로 여기서 설정한 요일, 사운드, 음량이 그 알람의 값을 대체합니다. Sonos를 건드리지 않고 값만 수정하려면 이 옵션을 끄세요.",
+                "ar": "مفعّل افتراضيًا. يؤدي الحفظ إلى إضافة المنبه إلى هذه الغرفة، أو تحديث المنبه المضبوط بالفعل على الوقت نفسه. يسمح Sonos بمنبه واحد فقط لكل وقت في كل غرفة، لذا تحل الأيام والصوت ومستوى الصوت التي تضبطها هنا محل قيم ذلك المنبه. أوقف هذا الخيار لتعديل القيم دون المساس بـ Sonos."
               },
               "value": true
             },
@@ -773,7 +1631,18 @@
               "type": "number",
               "label": {
                 "en": "Volume",
-                "no": "Volum"
+                "no": "Volum",
+                "nl": "Volume",
+                "de": "Lautstärke",
+                "fr": "Volume",
+                "it": "Volume",
+                "sv": "Volym",
+                "da": "Lydstyrke",
+                "es": "Volumen",
+                "pl": "Głośność",
+                "ru": "Громкость",
+                "ko": "음량",
+                "ar": "مستوى الصوت"
               },
               "value": 30,
               "min": 0,
@@ -789,7 +1658,18 @@
           "type": "group",
           "label": {
             "en": "Days",
-            "no": "Dager"
+            "no": "Dager",
+            "nl": "Dagen",
+            "de": "Tage",
+            "fr": "Jours",
+            "it": "Giorni",
+            "sv": "Dagar",
+            "da": "Dage",
+            "es": "Días",
+            "pl": "Dni",
+            "ru": "Дни",
+            "ko": "요일",
+            "ar": "الأيام"
           },
           "children": [
             {
@@ -797,11 +1677,33 @@
               "type": "dropdown",
               "label": {
                 "en": "Quick pick",
-                "no": "Hurtigvalg"
+                "no": "Hurtigvalg",
+                "nl": "Snelkeuze",
+                "de": "Schnellauswahl",
+                "fr": "Choix rapide",
+                "it": "Scelta rapida",
+                "sv": "Snabbval",
+                "da": "Hurtigvalg",
+                "es": "Selección rápida",
+                "pl": "Szybki wybór",
+                "ru": "Быстрый выбор",
+                "ko": "빠른 선택",
+                "ar": "اختيار سريع"
               },
               "hint": {
                 "en": "Sets the seven days below when you save, then goes back to Custom so it never overrides days you picked yourself.",
-                "no": "Setter de sju dagene nedenfor når du lagrer, og går så tilbake til Egendefinert — så den aldri overstyrer dager du har satt selv."
+                "no": "Setter de sju dagene nedenfor når du lagrer, og går så tilbake til Egendefinert — så den aldri overstyrer dager du har satt selv.",
+                "nl": "Zet de zeven dagen hieronder bij het opslaan, en gaat daarna terug naar Aangepast zodat het nooit dagen overschrijft die je zelf hebt gekozen.",
+                "de": "Setzt beim Speichern die sieben Tage unten und springt danach auf Benutzerdefiniert zurück, damit selbst gewählte Tage nie überschrieben werden.",
+                "fr": "Définit les sept jours ci-dessous à l’enregistrement, puis revient à Personnalisé afin de ne jamais écraser les jours que tu as choisis toi-même.",
+                "it": "Imposta i sette giorni qui sotto al salvataggio, poi torna a Personalizzato così da non sovrascrivere mai i giorni scelti da te.",
+                "sv": "Ställer in de sju dagarna nedan när du sparar, och går sedan tillbaka till Anpassat så att det aldrig skriver över dagar du valt själv.",
+                "da": "Sætter de syv dage nedenfor, når du gemmer, og går derefter tilbage til Tilpasset, så det aldrig overskriver dage du selv har valgt.",
+                "es": "Define los siete días de abajo al guardar y luego vuelve a Personalizado, para no sobrescribir nunca los días que hayas elegido tú.",
+                "pl": "Przy zapisie ustawia siedem dni poniżej, a potem wraca do Własne, więc nigdy nie nadpisuje dni wybranych przez Ciebie.",
+                "ru": "При сохранении задаёт семь дней ниже, затем возвращается к «Свои», чтобы никогда не перезаписывать выбранные вами дни.",
+                "ko": "저장할 때 아래 일곱 요일을 설정한 뒤 사용자 지정으로 돌아가므로, 직접 고른 요일을 덮어쓰지 않습니다.",
+                "ar": "يضبط الأيام السبعة أدناه عند الحفظ، ثم يعود إلى «مخصص» حتى لا يستبدل الأيام التي اخترتها بنفسك أبدًا."
               },
               "value": "custom",
               "values": [
@@ -809,28 +1711,72 @@
                   "id": "custom",
                   "label": {
                     "en": "Custom",
-                    "no": "Egendefinert"
+                    "no": "Egendefinert",
+                    "nl": "Aangepast",
+                    "de": "Benutzerdefiniert",
+                    "fr": "Personnalisé",
+                    "it": "Personalizzato",
+                    "sv": "Anpassat",
+                    "da": "Tilpasset",
+                    "es": "Personalizado",
+                    "pl": "Własne",
+                    "ru": "Свои",
+                    "ko": "사용자 지정",
+                    "ar": "مخصص"
                   }
                 },
                 {
                   "id": "daily",
                   "label": {
                     "en": "Every day",
-                    "no": "Hver dag"
+                    "no": "Hver dag",
+                    "nl": "Elke dag",
+                    "de": "Jeden Tag",
+                    "fr": "Chaque jour",
+                    "it": "Ogni giorno",
+                    "sv": "Varje dag",
+                    "da": "Hver dag",
+                    "es": "Todos los días",
+                    "pl": "Codziennie",
+                    "ru": "Каждый день",
+                    "ko": "매일",
+                    "ar": "كل يوم"
                   }
                 },
                 {
                   "id": "weekdays",
                   "label": {
                     "en": "Weekdays",
-                    "no": "Ukedager"
+                    "no": "Ukedager",
+                    "nl": "Weekdagen",
+                    "de": "Wochentage",
+                    "fr": "En semaine",
+                    "it": "Giorni feriali",
+                    "sv": "Vardagar",
+                    "da": "Hverdage",
+                    "es": "Entre semana",
+                    "pl": "Dni robocze",
+                    "ru": "Будни",
+                    "ko": "평일",
+                    "ar": "أيام الأسبوع"
                   }
                 },
                 {
                   "id": "weekends",
                   "label": {
                     "en": "Weekends",
-                    "no": "Helg"
+                    "no": "Helg",
+                    "nl": "Weekend",
+                    "de": "Wochenende",
+                    "fr": "Week-end",
+                    "it": "Fine settimana",
+                    "sv": "Helg",
+                    "da": "Weekend",
+                    "es": "Fin de semana",
+                    "pl": "Weekend",
+                    "ru": "Выходные",
+                    "ko": "주말",
+                    "ar": "عطلة نهاية الأسبوع"
                   }
                 }
               ]
@@ -840,7 +1786,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Monday",
-                "no": "Mandag"
+                "no": "Mandag",
+                "nl": "Maandag",
+                "de": "Montag",
+                "fr": "Lundi",
+                "it": "Lunedì",
+                "sv": "Måndag",
+                "da": "Mandag",
+                "es": "Lunes",
+                "pl": "Poniedziałek",
+                "ru": "Понедельник",
+                "ko": "월요일",
+                "ar": "الإثنين"
               },
               "value": true
             },
@@ -849,7 +1806,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Tuesday",
-                "no": "Tirsdag"
+                "no": "Tirsdag",
+                "nl": "Dinsdag",
+                "de": "Dienstag",
+                "fr": "Mardi",
+                "it": "Martedì",
+                "sv": "Tisdag",
+                "da": "Tirsdag",
+                "es": "Martes",
+                "pl": "Wtorek",
+                "ru": "Вторник",
+                "ko": "화요일",
+                "ar": "الثلاثاء"
               },
               "value": true
             },
@@ -858,7 +1826,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Wednesday",
-                "no": "Onsdag"
+                "no": "Onsdag",
+                "nl": "Woensdag",
+                "de": "Mittwoch",
+                "fr": "Mercredi",
+                "it": "Mercoledì",
+                "sv": "Onsdag",
+                "da": "Onsdag",
+                "es": "Miércoles",
+                "pl": "Środa",
+                "ru": "Среда",
+                "ko": "수요일",
+                "ar": "الأربعاء"
               },
               "value": true
             },
@@ -867,7 +1846,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Thursday",
-                "no": "Torsdag"
+                "no": "Torsdag",
+                "nl": "Donderdag",
+                "de": "Donnerstag",
+                "fr": "Jeudi",
+                "it": "Giovedì",
+                "sv": "Torsdag",
+                "da": "Torsdag",
+                "es": "Jueves",
+                "pl": "Czwartek",
+                "ru": "Четверг",
+                "ko": "목요일",
+                "ar": "الخميس"
               },
               "value": true
             },
@@ -876,7 +1866,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Friday",
-                "no": "Fredag"
+                "no": "Fredag",
+                "nl": "Vrijdag",
+                "de": "Freitag",
+                "fr": "Vendredi",
+                "it": "Venerdì",
+                "sv": "Fredag",
+                "da": "Fredag",
+                "es": "Viernes",
+                "pl": "Piątek",
+                "ru": "Пятница",
+                "ko": "금요일",
+                "ar": "الجمعة"
               },
               "value": true
             },
@@ -885,7 +1886,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Saturday",
-                "no": "Lørdag"
+                "no": "Lørdag",
+                "nl": "Zaterdag",
+                "de": "Samstag",
+                "fr": "Samedi",
+                "it": "Sabato",
+                "sv": "Lördag",
+                "da": "Lørdag",
+                "es": "Sábado",
+                "pl": "Sobota",
+                "ru": "Суббота",
+                "ko": "토요일",
+                "ar": "السبت"
               },
               "value": false
             },
@@ -894,7 +1906,18 @@
               "type": "checkbox",
               "label": {
                 "en": "Sunday",
-                "no": "Søndag"
+                "no": "Søndag",
+                "nl": "Zondag",
+                "de": "Sonntag",
+                "fr": "Dimanche",
+                "it": "Domenica",
+                "sv": "Söndag",
+                "da": "Søndag",
+                "es": "Domingo",
+                "pl": "Niedziela",
+                "ru": "Воскресенье",
+                "ko": "일요일",
+                "ar": "الأحد"
               },
               "value": false
             }
@@ -935,7 +1958,18 @@
       "id": "alarm",
       "name": {
         "en": "Sonos Alarm",
-        "no": "Sonos-alarm"
+        "no": "Sonos-alarm",
+        "nl": "Sonos-wekker",
+        "de": "Sonos-Wecker",
+        "fr": "Alarme Sonos",
+        "it": "Sveglia Sonos",
+        "sv": "Sonos-alarm",
+        "da": "Sonos-alarm",
+        "es": "Alarma Sonos",
+        "pl": "Alarm Sonos",
+        "ru": "Будильник Sonos",
+        "ko": "Sonos 알람",
+        "ar": "منبه Sonos"
       },
       "class": "other",
       "capabilities": [
@@ -949,15 +1983,48 @@
         "onoff": {
           "title": {
             "en": "Enabled",
-            "no": "Aktivert"
+            "no": "Aktivert",
+            "nl": "Ingeschakeld",
+            "de": "Eingeschaltet",
+            "fr": "Activée",
+            "it": "Attiva",
+            "sv": "Påslaget",
+            "da": "Slået til",
+            "es": "Activada",
+            "pl": "Włączony",
+            "ru": "Включён",
+            "ko": "켜짐",
+            "ar": "مُفعّل"
           },
           "insightsTitleTrue": {
             "en": "Alarm enabled",
-            "no": "Alarm aktivert"
+            "no": "Alarm aktivert",
+            "nl": "Wekker aan",
+            "de": "Wecker eingeschaltet",
+            "fr": "Alarme activée",
+            "it": "Sveglia attiva",
+            "sv": "Alarm påslaget",
+            "da": "Alarm slået til",
+            "es": "Alarma activada",
+            "pl": "Alarm włączony",
+            "ru": "Будильник включён",
+            "ko": "알람 켜짐",
+            "ar": "المنبه مُفعّل"
           },
           "insightsTitleFalse": {
             "en": "Alarm disabled",
-            "no": "Alarm deaktivert"
+            "no": "Alarm deaktivert",
+            "nl": "Wekker uit",
+            "de": "Wecker ausgeschaltet",
+            "fr": "Alarme désactivée",
+            "it": "Sveglia disattivata",
+            "sv": "Alarm avstängt",
+            "da": "Alarm slået fra",
+            "es": "Alarma desactivada",
+            "pl": "Alarm wyłączony",
+            "ru": "Будильник выключен",
+            "ko": "알람 꺼짐",
+            "ar": "المنبه متوقف"
           }
         }
       },

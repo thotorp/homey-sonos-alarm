@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 
+const { languages, translate } = require('../lib/i18n');
 const {
   isValidRecurrence, daysToRecurrence, recurrenceToDays, describeRecurrence, daysForPreset,
 } = require('../lib/recurrence');
@@ -86,8 +87,38 @@ test('describes recurrence in both languages', () => {
   assert.strictEqual(describeRecurrence('ON_15', 'en'), 'Mon, Fri');
 });
 
-test('falls back to English for an unknown language', () => {
-  assert.strictEqual(describeRecurrence('DAILY', 'de'), 'Daily');
+// 'de' used to stand in for an unknown language here. It is a real one now, so the
+// test would have passed for the wrong reason: a code Homey never sends is needed.
+test('falls back to English for a language the app does not have', () => {
+  assert.strictEqual(describeRecurrence('DAILY', 'xx'), 'Daily');
+  assert.strictEqual(describeRecurrence('ON_15', 'xx'), 'Mon, Fri');
+  assert.strictEqual(describeRecurrence('DAILY', undefined), 'Daily');
+});
+
+// Every language Homey supports has to come back translated, not silently fall
+// through to English. One string per language is enough to catch a missing file.
+test('every supported language has its own words', () => {
+  const expected = {
+    nl: 'Dagelijks', de: 'Täglich', fr: 'Tous les jours', it: 'Ogni giorno',
+    sv: 'Dagligen', da: 'Dagligt', es: 'A diario', pl: 'Codziennie',
+    ru: 'Ежедневно', ko: '매일', ar: 'يوميًا', no: 'Daglig', en: 'Daily',
+  };
+  for (const [language, word] of Object.entries(expected)) {
+    assert.strictEqual(describeRecurrence('DAILY', language), word, language);
+  }
+});
+
+// The weekday labels are what the summary is built from, so a language missing one
+// of the seven would show an English day in the middle of a translated line.
+test('every supported language has all seven weekday labels', () => {
+  for (const language of languages()) {
+    const text = describeRecurrence('ON_0123456'.slice(0, 5), language);
+    assert.ok(text.length > 0, language);
+    for (const key of ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']) {
+      const label = translate(language, `days.${key}`);
+      assert.notStrictEqual(label, `days.${key}`, `${language} mangler days.${key}`);
+    }
+  }
 });
 
 // ---- as short as possible, but still unambiguous ----

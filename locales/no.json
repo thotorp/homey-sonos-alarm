@@ -1,4 +1,28 @@
 {
+  "days": {
+    "sun": "søn",
+    "mon": "man",
+    "tue": "tir",
+    "wed": "ons",
+    "thu": "tor",
+    "fri": "fre",
+    "sat": "lør"
+  },
+  "recurrence": {
+    "once": "Én gang",
+    "daily": "Daglig",
+    "weekdays": "Ukedager",
+    "weekends": "Helg"
+  },
+  "summary": {
+    "noAlarms": "Ingen alarmer",
+    "none": "Ingen",
+    "sounds": "__count__ lyder:"
+  },
+  "alarm": {
+    "music": "musikk",
+    "fallback": "Alarm"
+  },
   "device": {
     "missing": "Denne alarmen finnes ikke lenger i Sonos"
   },
@@ -69,13 +93,6 @@
     "presetDaily": "Hver dag",
     "presetWeekdays": "Ukedager",
     "presetWeekends": "Helg",
-    "mon": "man",
-    "tue": "tir",
-    "wed": "ons",
-    "thu": "tor",
-    "fri": "fre",
-    "sat": "lør",
-    "sun": "søn",
     "scriptError": "Feil i paringsvinduet: ",
     "existing": "Alarmer i dette rommet",
     "noAlarms": "Ingen alarmer i dette rommet ennå.",

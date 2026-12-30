@@ -33,6 +33,9 @@
 </div>
 
 <script type="application/javascript">
+  // Arabisk skrives hoyre mot venstre. dir="auto" lar nettleseren lese retningen
+  // ut av teksten selv, slik at visningen snur uten at spraket maa slaas opp.
+  document.documentElement.setAttribute('dir', 'auto');
 // A separate function per view: all pairing views share one global scope.
 (function () {
   function t(key) { return Homey.__('pair.' + key); }

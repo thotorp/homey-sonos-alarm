@@ -7,6 +7,7 @@ const {
 const { normalizeTime, findEquivalentAlarm, BUZZER_URI } = require('../../lib/alarm-clock');
 const { daysToRecurrence, daysForPreset } = require('../../lib/recurrence');
 const { findSourceByTitle, describeSource } = require('../../lib/favorites');
+const { translate } = require('../../lib/i18n');
 
 class RoomDevice extends Homey.Device {
   // Capabilities removed from the manifest are NOT removed from devices that
@@ -177,7 +178,7 @@ class RoomDevice extends Homey.Device {
     const names = sources.map((source) => source.displayTitle || source.title);
     // The count comes FIRST. Put last, it is exactly what gets clipped off, and the
     // list then looks complete even when it is not.
-    const count = language === 'no' ? `${names.length} lyder:` : `${names.length} sounds:`;
+    const count = translate(language, 'summary.sounds', { count: names.length });
     const listing = `${count} ${names.join(', ')}`;
 
     if (this.getSettings().availableSources !== listing) {
@@ -286,7 +287,7 @@ class RoomDevice extends Homey.Device {
     await this._set('sonos_room_summary', describeRoom(mine, language, next && next.alarm));
     await this._set('sonos_room_next', next
       ? formatTime(next.at)
-      : (language === 'no' ? 'Ingen' : 'None'));
+      : translate(language, 'summary.none'));
 
     // The label is updated on every poll, so the numbers in the dropdown always match
     // something that actually exists. Labels can be set at runtime, dropdowns cannot,

@@ -147,6 +147,9 @@
 
 <script type="text/javascript">
 function onHomeyReady(Homey) {
+  // Arabisk skrives hoyre mot venstre. dir="auto" lar nettleseren lese retningen
+  // ut av teksten selv, slik at visningen snur uten at spraket maa slaas opp.
+  document.documentElement.setAttribute('dir', 'auto');
   var msgEl = document.getElementById('msg');
   var editingId = null;
   var editingSourceId = null;
