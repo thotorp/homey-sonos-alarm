@@ -19,11 +19,11 @@ test('M-SEARCH has the fields SSDP requires', () => {
 });
 
 test('picks the IP out of LOCATION', () => {
-  assert.strictEqual(hostFromLocation(SSDP_RESPONSE), '192.168.10.134');
+  assert.strictEqual(hostFromLocation(SSDP_RESPONSE), '192.168.1.141');
 });
 
 test('ignores LOCATION on ports other than 1400', () => {
-  const other = 'LOCATION: http://192.168.10.5:8080/desc.xml';
+  const other = 'LOCATION: http://192.168.1.5:8080/desc.xml';
   assert.strictEqual(hostFromLocation(other), null);
 });
 

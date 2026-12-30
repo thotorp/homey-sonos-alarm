@@ -63,8 +63,8 @@ class SonosAlarmApp extends Homey.App {
     if (this._client) return this._client;
 
     // The lookup can take seconds: SSDP alone uses five. Without remembering the
-    // attempt in progress, every device started its own search at startup: seven
-    // devices gave seven parallel SSDP scans and seven clients, six of which were
+    // attempt in progress, every device started its own search at startup:
+    // one parallel SSDP scan and one client per device, all but one of which were
     // thrown away. Everyone who asks therefore waits for the same answer.
     if (!this._clientPromise) {
       this._clientPromise = this._connect()

@@ -10,10 +10,10 @@ const { FAULT_402 } = require('./fixtures');
 
 test('builds an envelope with the arguments in the given order', () => {
   const xml = buildEnvelope('AlarmClock:1', 'UpdateAlarm', [
-    ['ID', '575'],
+    ['ID', '34'],
     ['StartLocalTime', '07:30:00'],
   ]);
-  assert.ok(xml.indexOf('<ID>575</ID>') < xml.indexOf('<StartLocalTime>07:30:00</StartLocalTime>'));
+  assert.ok(xml.indexOf('<ID>34</ID>') < xml.indexOf('<StartLocalTime>07:30:00</StartLocalTime>'));
   assert.ok(xml.includes('xmlns:u="urn:schemas-upnp-org:service:AlarmClock:1"'));
 });
 

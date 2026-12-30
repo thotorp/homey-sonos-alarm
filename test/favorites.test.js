@@ -18,7 +18,7 @@ const allSources = (language = 'no') => listSources({
 
 test('reads the favourites that can be played', () => {
   const favorites = parseFavorites(BROWSE_FAVORITES_RESPONSE);
-  assert.deepStrictEqual(favorites.map((f) => f.title), ['NRK mP3', 'Starred']);
+  assert.deepStrictEqual(favorites.map((f) => f.title), ['NRK mP3', 'Morning mix']);
 });
 
 test('skips favourites without a playable source', () => {
@@ -41,7 +41,7 @@ test('decodes resMD two layers, so the metadata becomes valid DIDL', () => {
   const radio = parseFavorites(BROWSE_FAVORITES_RESPONSE)[0];
   assert.ok(radio.metadata.startsWith('<DIDL-Lite'));
   assert.ok(radio.metadata.includes('<dc:title>NRK mP3</dc:title>'));
-  assert.ok(radio.metadata.includes('SA_RINCON68615_X_#Svc68615-65d10f6a-Token'));
+  assert.ok(radio.metadata.includes('SA_RINCON68615_X_#Svc68615-3b9e72c4-Token'));
   assert.ok(!radio.metadata.includes('&lt;'));
 });
 
@@ -74,11 +74,11 @@ test('sources can be looked up by id', () => {
 });
 
 test('marks Spotify playlists as Spotify', () => {
-  // "Starred" alone says nothing about where the music comes from.
+  // "Morning mix" alone says nothing about where the music comes from.
   const sources = allSources();
-  const starred = sources.find((source) => source.title === 'Starred');
+  const starred = sources.find((source) => source.title === 'Morning mix');
   assert.strictEqual(starred.service, 'Spotify');
-  assert.strictEqual(describeSource(starred), 'Starred (Spotify)');
+  assert.strictEqual(describeSource(starred), 'Morning mix (Spotify)');
 });
 
 test('marks radio stations as radio', () => {
@@ -91,12 +91,12 @@ test('generic labels are translated, proper nouns stay', () => {
   // The app is English with Norwegian as an option. "Spotify" is a proper noun and
   // should look the same in both languages; "playlist" is a category and is translated.
   const sources = allSources();
-  const playlist = sources.find((source) => source.title === 'FTS');
-  const starred = sources.find((source) => source.title === 'Starred');
-  assert.strictEqual(describeSource(playlist, 'en'), 'FTS (Sonos playlist)');
-  assert.strictEqual(describeSource(playlist, 'no'), 'FTS (Sonos-spilleliste)');
-  assert.strictEqual(describeSource(starred, 'en'), 'Starred (Spotify)');
-  assert.strictEqual(describeSource(starred, 'no'), 'Starred (Spotify)');
+  const playlist = sources.find((source) => source.title === 'Weekend');
+  const starred = sources.find((source) => source.title === 'Morning mix');
+  assert.strictEqual(describeSource(playlist, 'en'), 'Weekend (Sonos playlist)');
+  assert.strictEqual(describeSource(playlist, 'no'), 'Weekend (Sonos-spilleliste)');
+  assert.strictEqual(describeSource(starred, 'en'), 'Morning mix (Spotify)');
+  assert.strictEqual(describeSource(starred, 'no'), 'Morning mix (Spotify)');
 });
 
 test('the built-in chime gets no service label', () => {
@@ -176,10 +176,10 @@ test('a source can be looked up both by id and by URI', () => {
 
 test('the category is derived from the URI, not from the Sonos description', () => {
   // r:description is unreliable: radio stations gave "myTuner Radio", while a
-  // playlist gave "Etter Eletro Is My Life Vip", the title repeated as noise.
+  // playlist gave "My Playlist", the title repeated as noise.
   assert.strictEqual(serviceOf('x-rincon-cpcontainer:1006spotify%3Aplaylist%3Ax'), 'Spotify');
   assert.strictEqual(serviceOf('x-sonosapi-stream:r%3a401782?sid=268'), 'radio');
-  assert.strictEqual(serviceOf('x-sonos-http:track%3a634252554.mp3?sid=160'), 'music');
+  assert.strictEqual(serviceOf('x-sonos-http:track%3a218403967.mp3?sid=160'), 'music');
   assert.strictEqual(serviceOf('x-rincon-buzzer:0'), '');
 });
 
@@ -199,7 +199,7 @@ test('empty text and "Sonos-tone" give the built-in chime', () => {
 test('a partial match is accepted only when unambiguous', () => {
   const sources = allSources();
   assert.strictEqual(findSourceByTitle(sources, 'NRK').title, 'NRK mP3');
-  // "r" is in both NRK mP3 and Starred: it must refuse to guess.
+  // "r" is in both NRK mP3 and Morning mix: it must refuse to guess.
   assert.strictEqual(findSourceByTitle(sources, 'r'), null);
 });
 
@@ -215,9 +215,10 @@ test('an empty reply gives only the built-in chime', () => {
 });
 
 test('Sonos playlists are included, not just favourites', () => {
-  // FTS was in SQ: and not among the favourites, so it was missing from the source list entirely.
-  const playlist = allSources().find((source) => source.title === 'FTS');
-  assert.ok(playlist, 'FTS should be a source');
+  // Sonos playlists are in SQ: and not among the favourites, so they used to be missing
+  // from the source list entirely.
+  const playlist = allSources().find((source) => source.title === 'Weekend');
+  assert.ok(playlist, 'Weekend should be a source');
   assert.strictEqual(playlist.uri, 'file:///jffs/settings/savedqueues.rsq#0');
   assert.strictEqual(playlist.service, 'playlist');
 });
@@ -225,14 +226,14 @@ test('Sonos playlists are included, not just favourites', () => {
 test('the playlist metadata is built as valid DIDL', () => {
   // Playlists have no r:resMD, but the content is local: cdudn is the fixed
   // RINCON_AssociatedZPUDN, not an account-bound token. So it can be built.
-  const playlist = allSources().find((source) => source.title === 'FTS');
+  const playlist = allSources().find((source) => source.title === 'Weekend');
   assert.ok(playlist.metadata.startsWith('<DIDL-Lite'));
-  assert.ok(playlist.metadata.includes('<dc:title>FTS</dc:title>'));
+  assert.ok(playlist.metadata.includes('<dc:title>Weekend</dc:title>'));
   assert.ok(playlist.metadata.includes('object.container.playlistContainer'));
   assert.ok(playlist.metadata.includes('RINCON_AssociatedZPUDN'));
 });
 
 test('playlists come after the favourites', () => {
   const titles = allSources().map((source) => source.title);
-  assert.ok(titles.indexOf('FTS') > titles.indexOf('Starred'));
+  assert.ok(titles.indexOf('Weekend') > titles.indexOf('Morning mix'));
 });

@@ -168,7 +168,7 @@ class RoomDevice extends Homey.Device {
   // The names of the sounds you can type into the "Sound" field above.
   //
   // Compact and with a count, because Homey shows only TWO LINES of a label field:
-  // with one line per sound there were two of nine, and the other seven did not
+  // with one line per sound only the first two were visible, and the rest did not
   // exist for the reader. The "(radio)" service tag is left out here: it takes up
   // space without being part of the name you have to type.
   async _refreshSourceList() {

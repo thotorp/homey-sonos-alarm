@@ -28,29 +28,28 @@ test('parses all the zone groups', () => {
 });
 
 test('does not lose groups where the member is a container with satellites', () => {
-  // This is the bug the smoke test against real speakers revealed: only 2 of 5
-  // rooms came through, because every home theatre setup has a ZoneGroupMember
-  // that does not close itself.
+  // Every home theatre setup has a ZoneGroupMember that does not close itself, so
+  // matching only the self-closing form drops those rooms.
   const rooms = listRooms(ZONE_GROUP_STATE).map((room) => room.name);
   assert.deepStrictEqual(rooms, ['Bad', 'Soverom', 'Stue']);
 });
 
 test('reads the satellites as members of the group', () => {
   const soverom = parseZoneGroups(ZONE_GROUP_STATE)
-    .find((group) => group.coordinator === 'RINCON_48A6B8BB557B01400');
+    .find((group) => group.coordinator === 'RINCON_48A6B812C90F01400');
   assert.strictEqual(soverom.members.length, 4);
   assert.strictEqual(soverom.members.filter((member) => member.satellite).length, 3);
 });
 
 test('satellites are always invisible', () => {
   const soverom = parseZoneGroups(ZONE_GROUP_STATE)
-    .find((group) => group.coordinator === 'RINCON_48A6B8BB557B01400');
+    .find((group) => group.coordinator === 'RINCON_48A6B812C90F01400');
   assert.ok(soverom.members.filter((m) => m.satellite).every((m) => m.invisible));
 });
 
 test('a stereo pair has two members, one invisible', () => {
   const bad = parseZoneGroups(ZONE_GROUP_STATE)
-    .find((group) => group.coordinator === 'RINCON_7828CAF57DC601400');
+    .find((group) => group.coordinator === 'RINCON_7828CA6E1F9401400');
   assert.strictEqual(bad.members.length, 2);
   assert.strictEqual(bad.members.filter((member) => member.invisible).length, 1);
 });
@@ -62,37 +61,37 @@ test('the room list has one room per group, not one per speaker', () => {
 });
 
 test('looks up the room name for a satellite the alarm points to', () => {
-  // Alarms 485 and 575 both point to this UUID, which is a surround speaker and
+  // Alarms 12 and 34 both point to this UUID, which is a surround speaker and
   // not a group member. Without satellite support the name came out empty.
-  assert.strictEqual(roomName(ZONE_GROUP_STATE, 'RINCON_7828CA8108D001400'), 'Soverom');
+  assert.strictEqual(roomName(ZONE_GROUP_STATE, 'RINCON_7828CA3A41E201400'), 'Soverom');
 });
 
 test('looks up the room name for the invisible half of a stereo pair', () => {
-  assert.strictEqual(roomName(ZONE_GROUP_STATE, 'RINCON_7828CAF6B25001400'), 'Bad');
+  assert.strictEqual(roomName(ZONE_GROUP_STATE, 'RINCON_7828CA6E2A3801400'), 'Bad');
 });
 
 test('finds the coordinator a satellite belongs to', () => {
   assert.strictEqual(
-    coordinatorFor(ZONE_GROUP_STATE, 'RINCON_7828CA8108D001400'),
-    'RINCON_48A6B8BB557B01400',
+    coordinatorFor(ZONE_GROUP_STATE, 'RINCON_7828CA3A41E201400'),
+    'RINCON_48A6B812C90F01400',
   );
 });
 
 test('picks the IP out of Location', () => {
   assert.strictEqual(
-    hostFromLocation('http://192.168.10.87:1400/xml/device_description.xml'),
-    '192.168.10.87',
+    hostFromLocation('http://192.168.1.62:1400/xml/device_description.xml'),
+    '192.168.1.62',
   );
   assert.strictEqual(hostFromLocation(''), '');
   assert.strictEqual(hostFromLocation(undefined), '');
 });
 
 test('lists the addresses of the coordinators, not of the satellites', () => {
-  // The sub in the bedroom replies to SSDP, but is a satellite and
-  // must not be the app's entry point.
+  // A bonded sub replies to SSDP, but is a satellite and must not be the app's
+  // entry point.
   const hosts = coordinatorHosts(ZONE_GROUP_STATE);
-  assert.ok(hosts.includes('192.168.10.87'));
-  assert.ok(!hosts.includes('192.168.10.124'));
+  assert.ok(hosts.includes('192.168.1.62'));
+  assert.ok(!hosts.includes('192.168.1.118'));
 });
 
 test('an unknown UUID gives an empty string, not an error', () => {
@@ -130,7 +129,7 @@ test('knowsRoom separates "missing from the reply" from "no alarms"', () => {
   assert.strictEqual(knowsRoom('', 'RINCON_BAD'), false);
 });
 
-test('ownership covers the whole real system', () => {
+test('ownership covers every speaker in the topology', () => {
   // Same XML as the rest of the tests: all members and satellites should have an owner.
   const owners = roomOwners(ZONE_GROUP_STATE);
   assert.ok(owners.size >= parseZoneGroups(ZONE_GROUP_STATE).length);

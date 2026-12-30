@@ -9,21 +9,21 @@ const {
 } = require('../lib/alarm-clock');
 const { LIST_ALARMS_RESPONSE } = require('./fixtures');
 
-test('parses all the alarms from a real ListAlarms reply', () => {
+test('parses all the alarms from a ListAlarms reply', () => {
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   assert.strictEqual(alarms.length, 3);
-  assert.deepStrictEqual(alarms.map((a) => a.id), ['485', '575', '2587']);
+  assert.deepStrictEqual(alarms.map((a) => a.id), ['12', '34', '1201']);
 });
 
 test('does not lose alarms that are containers with a Content child', () => {
   // Alarms made in the Sonos app are written as <Alarm …><Content …/></Alarm>,
   // not self-closing. They disappeared silently, and it was the user's OWN alarms
   // that went missing while the ones the app had made itself came through.
-  const container = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '2587');
-  assert.ok(container, 'alarm 2587 should be included');
-  assert.strictEqual(container.startTime, '07:00:00');
+  const container = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '1201');
+  assert.ok(container, 'alarm 1201 should be included');
+  assert.strictEqual(container.startTime, '06:30:00');
   assert.strictEqual(container.enabled, true);
-  assert.strictEqual(container.volume, 20);
+  assert.strictEqual(container.volume, 25);
 });
 
 test('counts as many alarms as there are Alarm elements', () => {
@@ -34,7 +34,7 @@ test('counts as many alarms as there are Alarm elements', () => {
 
 test('reads StartTime out even though the field is called StartLocalTime in', () => {
   const [first] = parseAlarms(LIST_ALARMS_RESPONSE);
-  assert.strictEqual(first.startTime, '10:00:00');
+  assert.strictEqual(first.startTime, '09:00:00');
 });
 
 test('interprets Enabled and IncludeLinkedZones as booleans', () => {
@@ -50,7 +50,7 @@ test('decodes the ampersand in the Spotify URI correctly', () => {
 });
 
 test('the buzzer alarm has empty metadata', () => {
-  const buzzer = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '575');
+  const buzzer = parseAlarms(LIST_ALARMS_RESPONSE).find((a) => a.id === '34');
   assert.strictEqual(buzzer.programURI, BUZZER_URI);
   assert.strictEqual(buzzer.programMetaData, '');
 });
@@ -204,9 +204,9 @@ test('finds an existing alarm, whatever the volume and on/off', () => {
   // "Apply when saving" is always on, so without this lookup every volume
   // adjustment would become a new alarm instead of a change to the old one.
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
-  const buzzer = alarms.find((alarm) => alarm.id === '575');
+  const buzzer = alarms.find((alarm) => alarm.id === '34');
   const match = findEquivalentAlarm(alarms, {
-    startTime: '8:00',
+    startTime: '8:30',
     recurrence: 'daily',
     programURI: BUZZER_URI,
   }, () => true);
@@ -218,17 +218,17 @@ test('only the time separates alarms in the same room', () => {
   // gives UPnP 801, whatever the days and sound. So neither recurrence nor source
   // counts: they are things you CHANGE on the alarm already there.
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
-  const base = { startTime: '08:00', recurrence: 'DAILY', programURI: BUZZER_URI };
+  const base = { startTime: '08:30', recurrence: 'DAILY', programURI: BUZZER_URI };
 
-  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, recurrence: 'ONCE' }, () => true).id, '575');
-  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, programURI: 'x-other:1' }, () => true).id, '575');
-  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, startTime: '08:30' }, () => true), null);
+  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, recurrence: 'ONCE' }, () => true).id, '34');
+  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, programURI: 'x-other:1' }, () => true).id, '34');
+  assert.strictEqual(findEquivalentAlarm(alarms, { ...base, startTime: '08:00' }, () => true), null);
 });
 
 test('an alarm in another room does not count as the same one', () => {
   const alarms = parseAlarms(LIST_ALARMS_RESPONSE);
   const match = findEquivalentAlarm(alarms, {
-    startTime: '08:00',
+    startTime: '08:30',
     recurrence: 'DAILY',
     programURI: BUZZER_URI,
   }, () => false);

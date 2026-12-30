@@ -135,14 +135,14 @@ test('a failed CreateAlarm is not retried', async () => {
 test('a failed DestroyAlarm is not retried', async () => {
   const { client, calls } = stub(new Error('ETIMEDOUT'));
 
-  await assert.rejects(() => client.destroyAlarm('575'), /ETIMEDOUT/);
+  await assert.rejects(() => client.destroyAlarm('34'), /ETIMEDOUT/);
   assert.strictEqual(calls.length, 1);
 });
 
 test('a failed UpdateAlarm is not retried', async () => {
   const { client, calls } = stub(new Error('ECONNRESET'));
 
-  await assert.rejects(() => client.updateAlarm({ ...VALID_ALARM, id: '575' }), /ECONNRESET/);
+  await assert.rejects(() => client.updateAlarm({ ...VALID_ALARM, id: '34' }), /ECONNRESET/);
   assert.strictEqual(calls.length, 1);
 });
 
@@ -174,7 +174,7 @@ test('UpdateAlarm sends ID first and all the other fields after', async () => {
   // UpdateAlarm overwrites every field. Leave one out and it is reset, so the whole
   // structure has to be sent, not just what was changed.
   const { client, calls } = stub({ statusCode: 200, body: '<ok/>' });
-  await client.updateAlarm({ ...VALID_ALARM, id: '575' });
+  await client.updateAlarm({ ...VALID_ALARM, id: '34' });
 
   const sent = [...calls[0].body.matchAll(/<(\w+)>/g)]
     .map((match) => match[1])
@@ -182,7 +182,7 @@ test('UpdateAlarm sends ID first and all the other fields after', async () => {
 
   assert.strictEqual(sent[0], 'ID');
   assert.strictEqual(sent.length, 11);
-  assert.ok(calls[0].body.includes('<ID>575</ID>'));
+  assert.ok(calls[0].body.includes('<ID>34</ID>'));
 });
 
 // ---- connections that break ----

@@ -92,10 +92,10 @@ test('the summary shows the earliest and how many more there are', () => {
   // The tile on the room card shows about twenty characters. The whole list never
   // fitted, whatever the separator: it is in the device settings instead.
   const alarms = [
-    alarm({ startTime: '10:00:00', recurrence: 'WEEKDAYS', enabled: false }),
-    alarm({ startTime: '08:00:00', recurrence: 'DAILY', enabled: true }),
+    alarm({ startTime: '09:00:00', recurrence: 'WEEKDAYS', enabled: false }),
+    alarm({ startTime: '08:30:00', recurrence: 'DAILY', enabled: true }),
   ];
-  assert.strictEqual(describeRoom(alarms, 'no'), '08:00 Daglig +1');
+  assert.strictEqual(describeRoom(alarms, 'no'), '08:30 Daglig +1');
 });
 
 test('a single alarm gets no counter', () => {
@@ -104,12 +104,12 @@ test('a single alarm gets no counter', () => {
 });
 
 test('the summary fits the tile however many alarms the room has', () => {
-  // Five weekday alarms is the real case from the bedroom.
-  const many = ['07:00', '07:30', '07:35', '07:45', '08:00']
+  // Five weekday alarms in one room.
+  const many = ['06:15', '06:25', '06:40', '06:50', '07:10']
     .map((time) => alarm({ startTime: `${time}:00`, recurrence: 'ON_12345' }));
 
   const label = describeRoom(many, 'no');
-  assert.strictEqual(label, '07:00 Ukedager +4');
+  assert.strictEqual(label, '06:15 Ukedager +4');
   assert.ok(label.length <= 20, `${label} is ${label.length} characters`);
 });
 
@@ -257,22 +257,22 @@ test('an unknown time zone falls back instead of throwing', () => {
 });
 
 test('the summary leads with the one that actually rings next', () => {
-  // Earliest ON THE CLOCK is the wrong rule. A one-off alarm at 06:00 would top the
-  // tile and hide the whole weekly schedule behind "+4", even after it has rung and
-  // Sonos has turned it off.
+  // Earliest ON THE CLOCK is the wrong rule. An early one-off alarm would top the
+  // tile and hide the whole weekly schedule behind the counter, even after it has
+  // rung and Sonos has turned it off.
   const set = [
-    alarm({ id: 'engangs', startTime: '06:00:00', recurrence: 'ONCE' }),
-    alarm({ id: 'man1', startTime: '07:00:00', recurrence: 'ON_12345' }),
-    alarm({ id: 'man2', startTime: '07:30:00', recurrence: 'ON_12345' }),
+    alarm({ id: 'engangs', startTime: '05:30:00', recurrence: 'ONCE' }),
+    alarm({ id: 'man1', startTime: '06:15:00', recurrence: 'ON_12345' }),
+    alarm({ id: 'man2', startTime: '06:40:00', recurrence: 'ON_12345' }),
   ];
 
   // At 05:00 in Oslo the one-off alarm really is the next one.
   const tidlig = nextAlarm(set, new Date('2026-08-19T03:00:00Z'), OSLO);
-  assert.strictEqual(describeRoom(set, 'no', tidlig.alarm), '06:00 Én gang +2');
+  assert.strictEqual(describeRoom(set, 'no', tidlig.alarm), '05:30 Én gang +2');
 
-  // At 07:00 it has rung, and the weekday alarm should lead.
-  const senere = nextAlarm(set, new Date('2026-08-19T05:00:00Z'), OSLO);
-  assert.strictEqual(describeRoom(set, 'no', senere.alarm), '07:30 Ukedager +2');
+  // At 06:15 it has rung, and the weekday alarm should lead.
+  const senere = nextAlarm(set, new Date('2026-08-19T04:15:00Z'), OSLO);
+  assert.strictEqual(describeRoom(set, 'no', senere.alarm), '06:40 Ukedager +2');
 });
 
 test('with no active alarm the summary falls back to the earliest', () => {
