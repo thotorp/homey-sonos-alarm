@@ -190,5 +190,9 @@
   "0.1.0": {
     "en": "First version. Control Sonos alarms from flows: time, volume, repeat days, and on/off.",
     "no": "Første versjon. Styr Sonos-alarmer fra flows: tidspunkt, volum, ukedager og av/på."
+  },
+  "1.5.2": {
+    "en": "The links to the source code, the issue tracker and the sponsor button now point to the renamed GitHub account.",
+    "no": "Lenkene til kildekoden, feilsporeren og sponsorknappen peker nå til det nye GitHub-kontonavnet."
   }
 }
